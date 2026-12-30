@@ -48,9 +48,10 @@
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 
-  /* Галерея робіт: стрічка зі свайпом, перетягуванням мишею та стрілками */
-  .gallery-track { scroll-padding-left: 1rem; -webkit-overflow-scrolling: touch; cursor: grab; }
+  /* Галерея робіт: стрічка зі свайпом, коліщатком миші та перетягуванням */
+  .gallery-track { scroll-padding-left: 1rem; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; cursor: grab; }
   .gallery-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; -webkit-user-select: none; }
+  .gallery-track.is-wheeling { scroll-snap-type: none; }
   .gallery-track.is-dragging * { pointer-events: none; }
   @media (min-width: 640px) { .gallery-track { scroll-padding-left: 0; } }
 
@@ -92,7 +93,6 @@
 ============================================================ -->
 <svg class="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true" focusable="false">
   <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -590,7 +590,7 @@
 </section>
 
 <!-- ============================================================
-     07. ФОТО РОБІТ: горизонтальна галерея з 6 фото (свайп, стрілки, перетягування)
+     07. ФОТО РОБІТ: горизонтальна галерея з 6 фото (свайп, коліщатко миші, перетягування)
 ============================================================ -->
 <section id="foto" class="border-t border-ink/10 bg-paper py-8 sm:py-11 lg:py-12">
   <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -605,17 +605,11 @@
         <p class="mt-2.5 max-w-xl text-[15px] leading-relaxed text-ink/60">Реальні роботи з цеху: діагностика, двигун, гальма, ходова та шиномонтаж. Гортайте вбік.</p>
       </div>
 
-      <div class="flex items-center justify-between gap-2 sm:justify-end">
-        <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50 sm:mr-2">6 фото</span>
-        <div class="flex gap-2">
-          <button type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink/15 bg-paper text-ink transition-colors hover:border-ink hover:bg-ink hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-default disabled:opacity-35 disabled:hover:border-ink/15 disabled:hover:bg-paper disabled:hover:text-ink" data-gallery-prev aria-controls="work-gallery-track" aria-label="Попереднє фото" disabled>
-            <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
-          </button>
-          <button type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink bg-ink text-accent transition-colors hover:border-accent hover:bg-accent hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-default disabled:opacity-35 disabled:hover:border-ink disabled:hover:bg-ink disabled:hover:text-accent" data-gallery-next aria-controls="work-gallery-track" aria-label="Наступне фото">
-            <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-          </button>
-        </div>
-      </div>
+      <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50">
+        <svg class="hidden h-4 w-4 shrink-0 sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 7v3.5"/></svg>
+        <span class="sm:hidden">6 фото · свайп убік</span>
+        <span class="hidden sm:inline">6 фото · коліщатко миші або затисніть і тягніть</span>
+      </p>
     </div>
 
     <section aria-roledescription="карусель" aria-label="Приклади робіт">
@@ -1163,15 +1157,16 @@
       navSections.forEach((section) => navObserver.observe(section));
     }
 
-    /* ---------- Галерея робіт: стрілки, свайп, перетягування мишею ---------- */
+    /* ---------- Галерея робіт: коліщатко миші, перетягування, свайп, клавіатура ---------- */
     const gallery = document.querySelector('[data-gallery-track]');
     if (gallery) {
       const slides = Array.from(gallery.children);
-      const prevBtn = document.querySelector('[data-gallery-prev]');
-      const nextBtn = document.querySelector('[data-gallery-next]');
       const progressBar = document.querySelector('[data-gallery-progress]');
       const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
       let drag = null;
+      let wheelTimer = 0;
+      let settleTimer = 0;
+      let settling = false;
 
       function slideStep() {
         return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : gallery.clientWidth;
@@ -1186,9 +1181,32 @@
           progressBar.style.width = thumb.toFixed(2) + '%';
           progressBar.style.marginLeft = (passed * (100 - thumb)).toFixed(2) + '%';
         }
-        if (prevBtn) prevBtn.disabled = gallery.scrollLeft <= 2;
-        if (nextBtn) nextBtn.disabled = max <= 2 || gallery.scrollLeft >= max - 2;
       }
+
+      function snapToNearest() {
+        const step = slideStep();
+        if (step <= 0) return;
+        const max = gallery.scrollWidth - gallery.clientWidth;
+        const nearest = Math.min(slides.length - 1, Math.max(0, Math.round(gallery.scrollLeft / step)));
+        gallery.scrollTo({ left: Math.min(nearest * step, max), behavior: scrollBehavior });
+      }
+
+      /* Доводимо стрічку до найближчої картки, не вмикаючи snap, поки триває анімація */
+      function settle() {
+        snapToNearest();
+        settling = true;
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          settling = false;
+          gallery.classList.remove('is-dragging', 'is-wheeling');
+        }, reduceMotion ? 0 : 800);
+      }
+      gallery.addEventListener('scrollend', () => {
+        if (!settling) return;
+        settling = false;
+        clearTimeout(settleTimer);
+        gallery.classList.remove('is-dragging', 'is-wheeling');
+      });
 
       function scrollByCard(direction) {
         gallery.scrollBy({ left: direction * slideStep(), behavior: scrollBehavior });
@@ -1205,8 +1223,26 @@
       }, { passive: true });
       window.addEventListener('resize', updateGallery, { passive: true });
 
-      prevBtn?.addEventListener('click', () => scrollByCard(-1));
-      nextBtn?.addEventListener('click', () => scrollByCard(1));
+      /* Коліщатко миші: поки є куди гортати — скролимо стрічку горизонтально,
+         на краях віддаємо подію сторінці, щоб вона прокручувалась далі як звично */
+      gallery.addEventListener('wheel', (event) => {
+        if (event.ctrlKey) return;
+        const raw = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+        if (!raw) return;
+        const unit = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? gallery.clientWidth : 1;
+        const delta = raw * unit;
+        const max = gallery.scrollWidth - gallery.clientWidth;
+        if (max <= 0) return;
+        if ((delta < 0 && gallery.scrollLeft <= 0) || (delta > 0 && gallery.scrollLeft >= max - 1)) return;
+        event.preventDefault();
+        clearTimeout(settleTimer);
+        settling = false;
+        gallery.classList.add('is-wheeling');
+        gallery.scrollLeft = Math.min(max, Math.max(0, gallery.scrollLeft + delta));
+        updateGallery();
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(settle, 140);
+      }, { passive: false });
 
       gallery.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowRight') {
@@ -1227,6 +1263,10 @@
       /* Перетягування мишею; на тачскрінах працює нативний свайп */
       gallery.addEventListener('pointerdown', (event) => {
         if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        clearTimeout(wheelTimer);
+        clearTimeout(settleTimer);
+        settling = false;
+        gallery.classList.remove('is-wheeling', 'is-dragging');
         drag = { id: event.pointerId, x: event.clientX, left: gallery.scrollLeft, moved: false };
       });
       gallery.addEventListener('pointermove', (event) => {
@@ -1246,21 +1286,14 @@
         const id = drag.id;
         drag = null;
         if (!moved) return;
-        gallery.classList.remove('is-dragging');
         if (gallery.releasePointerCapture && gallery.hasPointerCapture && gallery.hasPointerCapture(id)) {
           gallery.releasePointerCapture(id);
         }
-        const step = slideStep();
-        if (step > 0) {
-          const max = gallery.scrollWidth - gallery.clientWidth;
-          const nearest = Math.min(slides.length - 1, Math.max(0, Math.round(gallery.scrollLeft / step)));
-          gallery.scrollTo({ left: Math.min(nearest * step, max), behavior: scrollBehavior });
-        }
+        settle();
       }
       window.addEventListener('pointerup', endDrag);
       window.addEventListener('pointercancel', endDrag);
       gallery.addEventListener('lostpointercapture', () => {
-        gallery.classList.remove('is-dragging');
         drag = null;
       });
 
