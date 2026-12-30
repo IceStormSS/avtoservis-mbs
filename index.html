@@ -1,29 +1,35 @@
 <!DOCTYPE html>
 <!--
-  Автомайстерня MBS — автосервіс у Львові.
-  Односторінковий лендінг: Tailwind CSS через CDN, Google Fonts (Unbounded + Inter),
-  усі іконки — inline SVG. Секції: header, hero, цифри, послуги, ціни, процес,
-  чому MBS, відгуки, запис, FAQ, footer. Заявки: чиста функція sendLead(data)
-  у кінці файла; токенів і секретів у фронтенді немає.
+  Автомайстерня MBS — компактний практичний лендінг автосервісу у Львові.
+  Tailwind CSS через CDN, Google Fonts (Onest + JetBrains Mono), усі іконки — inline SVG.
+  Секції: header, hero + цифри, послуги, ціни, процес, чому MBS + фото-слот, відгуки,
+  запис + фото-слот, FAQ, footer.
+  Замість справжніх фото — слоти .ph (Фото 01: img/auto-hero.jpg, Фото 02: img/auto-tools.jpg,
+  Фото 03: img/auto-map.jpg). Щоб поставити фото, замініть блок .ph на <img> із тими самими
+  класами розмірів (наприклад, aspect-[4/3] w-full rounded-2xl object-cover).
+  Заявки: чиста функція sendLead(data) у кінці файла; токенів і секретів у фронтенді немає.
 -->
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Автомайстерня MBS — автосервіс у Львові | Діагностика та ремонт</title>
-<meta name="description" content="Діагностика, ремонт двигуна, гальм і ходової. Чесний кошторис, фото ремонту та гарантія 6 місяців.">
+<meta name="description" content="Діагностика, ремонт двигуна, гальм і ходової у Львові. Чесний кошторис до початку робіт, гарантія 6 місяців, запис онлайн.">
+<meta name="theme-color" content="#F2F2ED">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312181A'/%3E%3Cpath d='M8 23V9h3l5 8 5-8h3v14h-3v-8l-5 8-5-8v8z' fill='%23FFD028'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
     theme: {
       extend: {
-        colors: { paper: '#F0ECE4', ink: '#111311', signal: '#FF5C1A' },
+        colors: { paper: '#F2F2ED', ink: '#12181A', accent: '#FFD028' },
         fontFamily: {
-          display: ['Unbounded', 'sans-serif'],
-          sans: ['Inter', 'sans-serif']
+          sans: ['Onest', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
         }
       }
     }
@@ -31,15 +37,42 @@
 </script>
 <style>
   html { scroll-behavior: smooth; }
-  [id] { scroll-margin-top: 84px; }
-  ::selection { background: #FF5C1A; color: #111311; }
+  [id] { scroll-margin-top: 72px; }
+  ::selection { background: #FFD028; color: #12181A; }
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
   details[open] .faq-icon { transform: rotate(45deg); }
   input, textarea { font-size: 16px; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Слоти під фото: поки що заглушки, замініть .ph на <img> */
+  .ph { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; overflow: hidden; padding: 16px; text-align: center; border-radius: 16px; border: 1px solid rgba(18, 24, 26, 0.14); background-color: #E9E9E2; background-image: linear-gradient(rgba(18, 24, 26, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(18, 24, 26, 0.05) 1px, transparent 1px); background-size: 22px 22px; }
+  .ph::after { content: ''; position: absolute; inset: 10px; border: 1px dashed rgba(18, 24, 26, 0.16); border-radius: 10px; pointer-events: none; }
+  .ph-dark { border-color: rgba(242, 242, 237, 0.14); background-color: #1A2224; background-image: linear-gradient(rgba(242, 242, 237, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(242, 242, 237, 0.05) 1px, transparent 1px); }
+  .ph-dark::after { border-color: rgba(242, 242, 237, 0.14); }
+
+  /* Плавна поява секцій під час прокрутки */
+  html.js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 0.55s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1); }
+  html.js [data-reveal].is-in { opacity: 1; transform: none; }
+  .stagger > [data-reveal]:nth-child(2) { transition-delay: 70ms; }
+  .stagger > [data-reveal]:nth-child(3) { transition-delay: 140ms; }
+  .stagger > [data-reveal]:nth-child(4) { transition-delay: 210ms; }
+  .stagger > [data-reveal]:nth-child(5) { transition-delay: 280ms; }
+  .stagger > [data-reveal]:nth-child(6) { transition-delay: 350ms; }
+  .stagger > [data-reveal]:nth-child(7) { transition-delay: 420ms; }
+  .stagger > [data-reveal]:nth-child(8) { transition-delay: 490ms; }
+
+  /* Активний пункт навігації */
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: #12181A; transform: scaleX(0); transform-origin: left; transition: transform 0.22s ease; }
+  .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+  .nav-link.is-active { color: #12181A; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    html.js [data-reveal] { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -50,20 +83,20 @@
      SVG-СПРАЙТ ІКОНОК (усі іконки — inline SVG, без емодзі)
 ============================================================ -->
 <svg class="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true" focusable="false">
-  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.3 4.3L19 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.3 4.3L19 7"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.2c0 4.4-2.9 7.8-7 9.8-4.1-2-7-5.4-7-9.8V6l7-3z"/><path d="M9 12l2.1 2.1 4.2-4.3"/></symbol>
   <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18l-2.5-1.6L12 21l-2.5-1.6L7 21V3z"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4V8z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.8-4.8 3.4 3.4 2.6-2.6 4.2 4.2"/></symbol>
   <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 18a9.5 9.5 0 1 1 17 0"/><path d="M12 14l4.5-4.5"/><circle cx="12" cy="14" r="1.2"/><path d="M5 21h14"/></symbol>
   <symbol id="i-engine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h9l2 3h2v6h-2l-2 2H9l-2-2H5v-5h2V8z"/><path d="M9 5h6v3M3 12h2M10 11v5"/></symbol>
   <symbol id="i-brake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/><path d="M16.8 5.8a8.3 8.3 0 0 1 0 12.4"/></symbol>
@@ -77,648 +110,727 @@
 </svg>
 
 <!-- ============================================================
-     01. HEADER: логотип, навігація, телефон, CTA, мобільне меню
+     01. HEADER: логотип, навігація, телефон, CTA, прогрес прокрутки
 ============================================================ -->
-<header class="sticky top-0 z-50 border-b border-ink/10 bg-paper/95 backdrop-blur">
-  <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 lg:h-[72px] lg:px-10">
+<header class="sticky top-0 z-50 border-b border-ink/10 bg-paper/92 backdrop-blur-md">
+  <div class="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-16 lg:px-8">
 
-    <a href="#top" class="inline-flex shrink-0 items-center gap-3" aria-label="Автомайстерня MBS — на початок сторінки">
-      <span class="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ink font-display text-[13px] font-bold text-paper sm:h-10 sm:w-10" aria-hidden="true">
+    <a href="#top" class="inline-flex shrink-0 items-center gap-2.5" aria-label="Автомайстерня MBS — на початок сторінки">
+      <span class="relative grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink text-[13px] font-extrabold text-accent" aria-hidden="true">
         M
-        <span class="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-sm bg-signal"></span>
+        <span class="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-[2px] bg-accent"></span>
       </span>
       <span class="flex flex-col leading-none">
-        <span class="font-display text-[15px] font-bold tracking-[-0.03em] text-ink sm:text-base">MBS</span>
-        <span class="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.16em] text-ink/50 sm:text-[9px]">Автомайстерня · Львів</span>
+        <span class="text-[15px] font-extrabold tracking-[-0.02em] text-ink">MBS</span>
+        <span class="mt-1 font-mono text-[8.5px] font-medium uppercase tracking-[0.14em] text-ink/50">Автомайстерня · Львів</span>
       </span>
     </a>
 
-    <nav class="hidden items-center gap-7 lg:flex" aria-label="Головна навігація">
-      <a href="#poslugy" class="text-sm font-medium text-ink/70 transition-colors hover:text-ink">Послуги</a>
-      <a href="#tsiny" class="text-sm font-medium text-ink/70 transition-colors hover:text-ink">Ціни</a>
-      <a href="#yak" class="text-sm font-medium text-ink/70 transition-colors hover:text-ink">Як працюємо</a>
-      <a href="#vidhuky" class="text-sm font-medium text-ink/70 transition-colors hover:text-ink">Відгуки</a>
-      <a href="#faq" class="text-sm font-medium text-ink/70 transition-colors hover:text-ink">Часті питання</a>
+    <nav class="hidden items-center gap-6 lg:flex" aria-label="Головна навігація">
+      <a href="#poslugy" class="nav-link text-sm font-medium text-ink/65 transition-colors hover:text-ink" data-nav>Послуги</a>
+      <a href="#tsiny" class="nav-link text-sm font-medium text-ink/65 transition-colors hover:text-ink" data-nav>Ціни</a>
+      <a href="#yak" class="nav-link text-sm font-medium text-ink/65 transition-colors hover:text-ink" data-nav>Процес</a>
+      <a href="#vidhuky" class="nav-link text-sm font-medium text-ink/65 transition-colors hover:text-ink" data-nav>Відгуки</a>
+      <a href="#faq" class="nav-link text-sm font-medium text-ink/65 transition-colors hover:text-ink" data-nav>FAQ</a>
     </nav>
 
-    <div class="flex items-center gap-2.5">
-      <a href="tel:+380968107800" class="hidden h-10 items-center gap-2 rounded-xl border border-ink/15 px-3.5 text-sm font-semibold tabular-nums text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper xl:inline-flex">
-        <svg class="h-4 w-4 text-signal" aria-hidden="true"><use href="#i-phone"></use></svg>
+    <div class="flex items-center gap-2">
+      <a href="tel:+380968107800" class="hidden h-9 items-center gap-2 rounded-lg border border-ink/15 px-3 text-[13px] font-semibold tabular-nums text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper xl:inline-flex">
+        <svg class="h-4 w-4" aria-hidden="true"><use href="#i-phone"></use></svg>
         <span class="whitespace-nowrap">+380&nbsp;96&nbsp;810&nbsp;78&nbsp;00</span>
       </a>
-      <a href="#zapys" class="hidden h-10 items-center gap-2 rounded-xl bg-signal px-4 font-display text-[12px] font-semibold text-ink transition-colors hover:bg-ink hover:text-paper sm:inline-flex">
+      <a href="#zapys" class="hidden h-9 items-center gap-2 rounded-lg bg-accent px-3.5 text-[13px] font-bold text-ink transition-colors hover:bg-ink hover:text-accent sm:inline-flex">
         Записатися
         <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
       </a>
-      <button id="menu-btn" type="button" class="grid h-10 w-10 place-items-center rounded-xl border border-ink/15 text-ink lg:hidden" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu">
+      <button id="menu-btn" type="button" class="grid h-9 w-9 place-items-center rounded-lg border border-ink/15 text-ink lg:hidden" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-menu">
         <svg id="icon-menu" class="h-5 w-5" aria-hidden="true"><use href="#i-menu"></use></svg>
         <svg id="icon-close" class="hidden h-5 w-5" aria-hidden="true"><use href="#i-close"></use></svg>
       </button>
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden border-t border-ink/10 bg-paper px-5 pb-6 pt-4 sm:px-8 lg:hidden">
+  <div id="mobile-menu" class="hidden border-t border-ink/10 bg-paper px-4 pb-5 pt-3 sm:px-6 lg:hidden">
     <nav class="flex flex-col divide-y divide-ink/10" aria-label="Мобільна навігація">
-      <a href="#poslugy" class="flex items-center justify-between py-3.5 font-display text-[15px] font-medium text-ink">Послуги <svg class="h-4 w-4 text-signal" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-      <a href="#tsiny" class="flex items-center justify-between py-3.5 font-display text-[15px] font-medium text-ink">Ціни <svg class="h-4 w-4 text-signal" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-      <a href="#yak" class="flex items-center justify-between py-3.5 font-display text-[15px] font-medium text-ink">Як працюємо <svg class="h-4 w-4 text-signal" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-      <a href="#vidhuky" class="flex items-center justify-between py-3.5 font-display text-[15px] font-medium text-ink">Відгуки <svg class="h-4 w-4 text-signal" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-      <a href="#faq" class="flex items-center justify-between py-3.5 font-display text-[15px] font-medium text-ink">Часті питання <svg class="h-4 w-4 text-signal" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a href="#poslugy" class="flex items-center justify-between py-3 text-[15px] font-semibold text-ink">Послуги <svg class="h-4 w-4 text-ink/40" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a href="#tsiny" class="flex items-center justify-between py-3 text-[15px] font-semibold text-ink">Ціни <svg class="h-4 w-4 text-ink/40" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a href="#yak" class="flex items-center justify-between py-3 text-[15px] font-semibold text-ink">Процес <svg class="h-4 w-4 text-ink/40" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a href="#vidhuky" class="flex items-center justify-between py-3 text-[15px] font-semibold text-ink">Відгуки <svg class="h-4 w-4 text-ink/40" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a href="#faq" class="flex items-center justify-between py-3 text-[15px] font-semibold text-ink">Часті питання <svg class="h-4 w-4 text-ink/40" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
     </nav>
-    <div class="mt-5 grid gap-2.5">
-      <a href="tel:+380968107800" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-ink/20 font-display text-[13px] font-medium tabular-nums text-ink">
-        <svg class="h-4 w-4 text-signal" aria-hidden="true"><use href="#i-phone"></use></svg>
+    <div class="mt-4 grid gap-2">
+      <a href="tel:+380968107800" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-ink/20 text-sm font-semibold tabular-nums text-ink">
+        <svg class="h-4 w-4" aria-hidden="true"><use href="#i-phone"></use></svg>
         +380&nbsp;96&nbsp;810&nbsp;78&nbsp;00
       </a>
-      <a href="#zapys" class="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-signal font-display text-[13px] font-semibold text-ink">
+      <a href="#zapys" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent text-sm font-bold text-ink">
         Записатися на діагностику
         <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
       </a>
     </div>
   </div>
-</header>
 
+  <div class="absolute inset-x-0 bottom-0 h-0.5 overflow-hidden" aria-hidden="true">
+    <div id="scroll-progress" class="h-full w-full origin-left scale-x-0 bg-accent"></div>
+  </div>
+</header>
 <main id="top">
 
 <!-- ============================================================
-     02. HERO: офер, CTA, телефон, фото в акцентній рамці
+     02. HERO: офер, CTA, слот під головне фото, ключові цифри
 ============================================================ -->
 <section class="relative overflow-hidden bg-paper">
-  <div class="mx-auto grid w-full max-w-7xl items-center gap-8 px-5 py-8 sm:gap-10 sm:px-8 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-16">
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-8 px-4 pb-6 pt-6 sm:px-6 sm:pb-8 sm:pt-8 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-10 lg:pt-10">
 
     <div class="lg:col-span-7">
-      <p class="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/55">
-        <span class="h-1.5 w-1.5 shrink-0 rounded-sm bg-signal" aria-hidden="true"></span>
-        Автосервіс · Львів
+      <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/55">
+        <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent ring-1 ring-ink/15" aria-hidden="true"></span>
+        Автосервіс · Богданівська, 11а · з 2012 року
       </p>
-      <h1 class="mt-5 font-display text-[clamp(2.05rem,5.4vw,4rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">
-        Діагностика, ремонт <span class="relative inline-block"><span class="absolute inset-x-0 bottom-[0.1em] -z-10 h-[0.26em] bg-signal" aria-hidden="true"></span>двигуна та ходової</span>
+      <h1 class="mt-4 text-[clamp(2rem,4.8vw,3.45rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink">
+        Ремонт авто у Львові —
+        <span class="relative inline-block">
+          <span class="absolute inset-x-0 bottom-[0.04em] h-[0.34em] -rotate-1 bg-accent" aria-hidden="true"></span>
+          <span class="relative">без сюрпризів</span>
+        </span>
+        у чеку
       </h1>
-      <p class="mt-5 max-w-xl text-base leading-relaxed text-ink/65 sm:text-lg">
-        Діагностика на сучасному обладнанні, якісні запчастини та гарантія на кожну роботу. Кошторис ви отримуєте до початку ремонту.
+      <p class="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/65 sm:text-base">
+        Двигун, гальма, ходова, електрика. Спочатку діагностика й кошторис — потім ремонт. Гарантія 6 місяців на роботи.
       </p>
 
-      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-        <a href="#zapys" class="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-xl bg-signal px-6 font-display text-[13px] font-semibold text-ink transition-colors hover:bg-ink hover:text-paper">
+      <div class="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+        <a href="#zapys" class="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl bg-accent px-5 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-accent">
           Записатися на діагностику
           <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
         </a>
-        <a href="tel:+380968107800" class="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-xl border border-ink/15 px-5 font-display text-[13px] font-semibold tabular-nums tracking-[-0.01em] text-ink transition-colors hover:border-ink">
-          <svg class="h-4 w-4 text-signal" aria-hidden="true"><use href="#i-phone"></use></svg>
+        <a href="tel:+380968107800" class="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl border border-ink/15 px-4 text-sm font-semibold tabular-nums text-ink transition-colors hover:border-ink">
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#i-phone"></use></svg>
           +380&nbsp;96&nbsp;810&nbsp;78&nbsp;00
         </a>
       </div>
 
-      <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-ink/60">
-        <li class="flex items-center gap-2"><svg class="h-4 w-4 shrink-0 text-signal" aria-hidden="true"><use href="#i-check"></use></svg>Гарантія 6 місяців</li>
-        <li class="flex items-center gap-2"><svg class="h-4 w-4 shrink-0 text-signal" aria-hidden="true"><use href="#i-check"></use></svg>Кошторис до початку робіт</li>
+      <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-ink/65">
+        <li class="flex items-center gap-1.5"><svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#i-check"></use></svg>Кошторис до початку робіт</li>
+        <li class="flex items-center gap-1.5"><svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#i-check"></use></svg>Фото ремонту в месенджер</li>
+        <li class="flex items-center gap-1.5">
+          <svg class="h-4 w-4 shrink-0 fill-accent stroke-ink/20" aria-hidden="true"><use href="#i-star"></use></svg>
+          <span><strong class="font-bold text-ink">4,9</strong> · 214 відгуків</span>
+        </li>
       </ul>
     </div>
 
     <div class="lg:col-span-5">
-      <div class="relative mx-auto max-w-[540px] lg:max-w-none">
-        <div class="absolute -bottom-3 -right-3 h-full w-full rounded-2xl border-2 border-signal" aria-hidden="true"></div>
-        <div class="relative overflow-hidden rounded-2xl border border-ink/10 bg-ink/5">
-          <img src="img/auto-hero.jpg" width="1920" height="1118" alt="Автомобіль у вечірньому світлі майстерні MBS" class="h-[200px] w-full object-cover object-[center_60%] grayscale contrast-105 sm:h-[340px] lg:h-[500px]">
-          <div class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-lg bg-paper/95 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">
-            <span class="h-1.5 w-1.5 rounded-sm bg-signal" aria-hidden="true"></span>
-            MBS · з 2012 року
+      <div class="relative mx-auto max-w-[520px] lg:max-w-none">
+        <!-- Слот під головне фото: замініть блок .ph на <img class="aspect-[2/1] w-full rounded-2xl object-cover sm:aspect-[16/9] lg:aspect-[4/3]" src="img/auto-hero.jpg" alt="..."> -->
+        <div class="ph aspect-[2/1] sm:aspect-[16/9] lg:aspect-[4/3]" role="img" aria-label="Слот для фото 01: тут буде головне фото автомобіля у майстерні MBS, файл img/auto-hero.jpg">
+          <span class="grid h-10 w-10 place-items-center rounded-lg bg-ink text-accent" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-image"></use></svg></span>
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/55">Фото 01 · головне</p>
+          <p class="max-w-[28ch] text-sm font-semibold leading-snug text-ink/80 sm:text-[15px]">Тут буде фото авто в майстерні MBS</p>
+          <p class="font-mono text-[10px] text-ink/55">img/auto-hero.jpg · 1920×1118</p>
+        </div>
+        <div class="absolute -bottom-4 left-3 hidden items-center gap-3 rounded-xl border border-ink/10 bg-ink px-3.5 py-2.5 text-paper sm:flex">
+          <svg class="h-4 w-4 shrink-0 text-accent" aria-hidden="true"><use href="#i-pin"></use></svg>
+          <div class="leading-tight">
+            <p class="text-xs font-semibold">Львів, вул. Богданівська, 11а</p>
+            <p class="mt-0.5 font-mono text-[10px] text-paper/60">Пн–Сб · 09:00–19:00</p>
           </div>
         </div>
-        <div class="absolute -bottom-5 left-4 hidden rounded-xl border border-ink/10 bg-paper px-4 py-3 sm:block">
-          <p class="font-display text-[12px] font-semibold tracking-[-0.02em] text-ink">Львів, вул. Богданівська, 11а</p>
-          <p class="mt-1 text-xs text-ink/55">Пн–Сб · 09:00–19:00</p>
-        </div>
       </div>
     </div>
-
   </div>
-</section>
 
-<!-- ============================================================
-     03. STATS: ключові цифри смугою
-============================================================ -->
-<section aria-label="Ключові цифри" class="border-y border-ink/10 bg-paper">
-  <div class="mx-auto grid w-full max-w-7xl grid-cols-2 divide-x divide-y divide-ink/10 px-0 sm:px-8 lg:grid-cols-4 lg:divide-y-0 lg:px-10">
-    <div class="px-4 py-7 text-center sm:px-6 lg:py-8">
-      <p class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">12</p>
-      <p class="mt-2 text-xs text-ink/55 sm:text-sm">років на ринку</p>
-    </div>
-    <div class="px-4 py-7 text-center sm:px-6 lg:py-8">
-      <p class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">5&nbsp;000+</p>
-      <p class="mt-2 text-xs text-ink/55 sm:text-sm">авто обслужено</p>
-    </div>
-    <div class="px-4 py-7 text-center sm:px-6 lg:py-8">
-      <p class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">6 міс.</p>
-      <p class="mt-2 text-xs text-ink/55 sm:text-sm">гарантії на роботи</p>
-    </div>
-    <div class="px-4 py-7 text-center sm:px-6 lg:py-8">
-      <p class="inline-flex items-center gap-2 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
-        4,9
-        <svg class="h-5 w-5 text-signal sm:h-6 sm:w-6" aria-hidden="true"><use href="#i-star"></use></svg>
-      </p>
-      <p class="mt-2 text-xs text-ink/55 sm:text-sm">середня оцінка</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     04. ПОСЛУГИ: 8 напрямків сіткою 4×2
-============================================================ -->
-<section id="poslugy" class="bg-paper py-12 sm:py-20 lg:py-24">
-  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-
-    <div class="mb-7 flex flex-col gap-5 sm:mb-11 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/55">
-          <span class="h-1.5 w-1.5 shrink-0 rounded-sm bg-signal" aria-hidden="true"></span>
-          01 · Послуги
+  <div class="border-t border-ink/10">
+    <div class="mx-auto grid w-full max-w-6xl grid-cols-4 divide-x divide-ink/10 px-4 sm:px-6 lg:px-8">
+      <div class="px-1 py-3 text-center sm:py-3.5">
+        <p class="text-[15px] font-extrabold leading-none tracking-[-0.03em] text-ink sm:text-2xl">12</p>
+        <p class="mt-1.5 text-[10px] leading-tight text-ink/55 sm:text-xs">років на ринку</p>
+      </div>
+      <div class="px-1 py-3 text-center sm:py-3.5">
+        <p class="text-[15px] font-extrabold leading-none tracking-[-0.03em] text-ink sm:text-2xl">5&nbsp;000+</p>
+        <p class="mt-1.5 text-[10px] leading-tight text-ink/55 sm:text-xs">авто обслужено</p>
+      </div>
+      <div class="px-1 py-3 text-center sm:py-3.5">
+        <p class="text-[15px] font-extrabold leading-none tracking-[-0.03em] text-ink sm:text-2xl">6 міс.</p>
+        <p class="mt-1.5 text-[10px] leading-tight text-ink/55 sm:text-xs">гарантії на роботи</p>
+      </div>
+      <div class="px-1 py-3 text-center sm:py-3.5">
+        <p class="inline-flex items-center gap-1 text-[15px] font-extrabold leading-none tracking-[-0.03em] text-ink sm:gap-1.5 sm:text-2xl">
+          4,9
+          <svg class="h-3.5 w-3.5 fill-accent stroke-ink/20 sm:h-4 sm:w-4" aria-hidden="true"><use href="#i-star"></use></svg>
         </p>
-        <h2 class="mt-4 font-display text-[clamp(1.7rem,4.2vw,2.7rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">Наші послуги</h2>
-        <p class="mt-3 max-w-xl text-base leading-relaxed text-ink/60">Повний цикл обслуговування легкових авто та кросоверів під одним дахом.</p>
+        <p class="mt-1.5 text-[10px] leading-tight text-ink/55 sm:text-xs">214 відгуків</p>
       </div>
-      <a href="#zapys" class="inline-flex items-center gap-2 self-start whitespace-nowrap font-display text-[12px] font-semibold text-ink underline decoration-signal decoration-2 underline-offset-[6px] transition-colors hover:text-ink/60 sm:self-auto">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     03. ПОСЛУГИ: 8 напрямків компактною сіткою 4×2
+============================================================ -->
+<section id="poslugy" class="border-t border-ink/10 bg-paper py-8 sm:py-11 lg:py-12">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-4 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+      <div>
+        <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent ring-1 ring-ink/15" aria-hidden="true"></span>
+          01 / Послуги
+        </p>
+        <h2 class="mt-2 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">Що робимо в цеху</h2>
+        <p class="mt-2 max-w-xl text-[15px] leading-relaxed text-ink/60">Повний цикл обслуговування легкових авто та кросоверів під одним дахом.</p>
+      </div>
+      <a href="#zapys" class="inline-flex items-center gap-2 self-start whitespace-nowrap text-[13px] font-bold text-ink underline decoration-accent decoration-[3px] underline-offset-4 transition-colors hover:text-ink/60 sm:self-auto">
         Підібрати час
         <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
       </a>
     </div>
 
-    <div class="grid gap-px overflow-hidden rounded-2xl border border-ink/12 bg-ink/12 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="stagger grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-ink/12 bg-ink/12 lg:grid-cols-4">
 
-      <article class="relative bg-paper p-5 sm:p-7">
-        <span class="absolute right-5 top-5 font-display text-[11px] font-medium text-ink/35 sm:right-6 sm:top-6" aria-hidden="true">01</span>
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-ink text-signal sm:h-11 sm:w-11" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-gauge"></use></svg></span>
-        <h3 class="mt-4 font-display text-base font-semibold tracking-[-0.02em] text-ink sm:mt-5">Діагностика</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink/60">Комп’ютерна діагностика, перевірка ходової та двигуна, звіт на руки.</p>
+      <article class="bg-paper p-3.5 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-ink text-accent sm:h-9 sm:w-9" aria-hidden="true"><svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]"><use href="#i-gauge"></use></svg></span>
+          <span class="font-mono text-[10px] font-medium text-ink/35" aria-hidden="true">01</span>
+        </div>
+        <h3 class="mt-2.5 text-[14px] font-bold tracking-[-0.01em] text-ink sm:mt-3 sm:text-[15px]">Діагностика</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Комп’ютерна діагностика, перевірка ходової та двигуна, звіт на руки.</p>
       </article>
 
-      <article class="relative bg-paper p-5 sm:p-7">
-        <span class="absolute right-5 top-5 font-display text-[11px] font-medium text-ink/35 sm:right-6 sm:top-6" aria-hidden="true">02</span>
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-ink text-signal sm:h-11 sm:w-11" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-engine"></use></svg></span>
-        <h3 class="mt-4 font-display text-base font-semibold tracking-[-0.02em] text-ink sm:mt-5">Двигун</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink/60">Ремонт, заміна ременів ГРМ, прокладок, ремонт систем охолодження.</p>
+      <article class="bg-paper p-3.5 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-ink text-accent sm:h-9 sm:w-9" aria-hidden="true"><svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]"><use href="#i-engine"></use></svg></span>
+          <span class="font-mono text-[10px] font-medium text-ink/35" aria-hidden="true">02</span>
+        </div>
+        <h3 class="mt-2.5 text-[14px] font-bold tracking-[-0.01em] text-ink sm:mt-3 sm:text-[15px]">Двигун</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Ремонт, заміна ременів ГРМ, прокладок, ремонт систем охолодження.</p>
       </article>
 
-      <article class="relative bg-paper p-5 sm:p-7">
-        <span class="absolute right-5 top-5 font-display text-[11px] font-medium text-ink/35 sm:right-6 sm:top-6" aria-hidden="true">03</span>
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-ink text-signal sm:h-11 sm:w-11" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-brake"></use></svg></span>
-        <h3 class="mt-4 font-display text-base font-semibold tracking-[-0.02em] text-ink sm:mt-5">Гальма</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink/60">Колодки, диски, супорти, прокачка гальмівної системи.</p>
+      <article class="bg-paper p-3.5 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-ink text-accent sm:h-9 sm:w-9" aria-hidden="true"><svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]"><use href="#i-brake"></use></svg></span>
+          <span class="font-mono text-[10px] font-medium text-ink/35" aria-hidden="true">03</span>
+        </div>
+        <h3 class="mt-2.5 text-[14px] font-bold tracking-[-0.01em] text-ink sm:mt-3 sm:text-[15px]">Гальма</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Колодки, диски, супорти, прокачка гальмівної системи.</p>
       </article>
 
-      <article class="relative bg-paper p-5 sm:p-7">
-        <span class="absolute right-5 top-5 font-display text-[11px] font-medium text-ink/35 sm:right-6 sm:top-6" aria-hidden="true">04</span>
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-ink text-signal sm:h-11 sm:w-11" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-suspension"></use></svg></span>
-        <h3 class="mt-4 font-display text-base font-semibold tracking-[-0.02em] text-ink sm:mt-5">Ходова частина</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink/60">Підвіска, амортизатори, сайлентблоки, розвал-сходження.</p>
+      <article class="bg-paper p-3.5 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-ink text-accent sm:h-9 sm:w-9" aria-hidden="true"><svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]"><use href="#i-suspension"></use></svg></span>
+          <span class="font-mono text-[10px] font-medium text-ink/35" aria-hidden="true">04</span>
+        </div>
+        <h3 class="mt-2.5 text-[14px] font-bold tracking-[-0.01em] text-ink sm:mt-3 sm:text-[15px]">Ходова частина</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Підвіска, амортизатори, сайлентблоки, розвал-сходження.</p>
       </article>
 
-      <article class="relative bg-paper p-5 sm:p-7">
-        <span class="absolute right-5 top-5 font-display text-[11px] font-medium text-ink/35 sm:right-6 sm:top-6" aria-hidden="true">05</span>
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-ink text-signal sm:h-11 sm:w-11" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-gearbox"></use></svg></span>
-        <h3 class="mt-4 font-display text-base font-semibold tracking-[-0.02em] text-ink sm:mt-5">Трансмісія</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink/60">Заміна масла в коробці, зчеплення, діагностика АКПП.</p>
+      <article class="bg-paper p-3.5 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-ink text-accent sm:h-9 sm:w-9" aria-hidden="true"><svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]"><use href="#i-gearbox"></use></svg></span>
+          <span class="font-mono text-[10px] font-medium text-ink/35" aria-hidden="true">05</span>
+        </div>
+        <h3 class="mt-2.5 text-[14px] font-bold tracking-[-0.01em] text-ink sm:mt-3 sm:text-[15px]">Трансмісія</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Заміна масла в коробці, зчеплення, діагностика АКПП.</p>
       </article>
 
-      <article class="relative bg-paper p-5 sm:p-7">
-        <span class="absolute right-5 top-5 font-display text-[11px] font-medium text-ink/35 sm:right-6 sm:top-6" aria-hidden="true">06</span>
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-ink text-signal sm:h-11 sm:w-11" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-zap"></use></svg></span>
-        <h3 class="mt-4 font-display text-base font-semibold tracking-[-0.02em] text-ink sm:mt-5">Електрика</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink/60">Акумулятор, генератор, стартер, пошук несправностей проводки.</p>
+      <article class="bg-paper p-3.5 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-ink text-accent sm:h-9 sm:w-9" aria-hidden="true"><svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]"><use href="#i-zap"></use></svg></span>
+          <span class="font-mono text-[10px] font-medium text-ink/35" aria-hidden="true">06</span>
+        </div>
+        <h3 class="mt-2.5 text-[14px] font-bold tracking-[-0.01em] text-ink sm:mt-3 sm:text-[15px]">Електрика</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Акумулятор, генератор, стартер, пошук несправностей проводки.</p>
       </article>
 
-      <article class="relative bg-paper p-5 sm:p-7">
-        <span class="absolute right-5 top-5 font-display text-[11px] font-medium text-ink/35 sm:right-6 sm:top-6" aria-hidden="true">07</span>
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-ink text-signal sm:h-11 sm:w-11" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-snow"></use></svg></span>
-        <h3 class="mt-4 font-display text-base font-semibold tracking-[-0.02em] text-ink sm:mt-5">Кондиціонер</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink/60">Заправка, діагностика, чистка та антибактеріальна обробка.</p>
+      <article class="bg-paper p-3.5 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-ink text-accent sm:h-9 sm:w-9" aria-hidden="true"><svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]"><use href="#i-snow"></use></svg></span>
+          <span class="font-mono text-[10px] font-medium text-ink/35" aria-hidden="true">07</span>
+        </div>
+        <h3 class="mt-2.5 text-[14px] font-bold tracking-[-0.01em] text-ink sm:mt-3 sm:text-[15px]">Кондиціонер</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Заправка, діагностика, чистка та антибактеріальна обробка.</p>
       </article>
 
-      <article class="relative bg-paper p-5 sm:p-7">
-        <span class="absolute right-5 top-5 font-display text-[11px] font-medium text-ink/35 sm:right-6 sm:top-6" aria-hidden="true">08</span>
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-ink text-signal sm:h-11 sm:w-11" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-tire"></use></svg></span>
-        <h3 class="mt-4 font-display text-base font-semibold tracking-[-0.02em] text-ink sm:mt-5">Шиномонтаж</h3>
-        <p class="mt-2 text-sm leading-relaxed text-ink/60">Заміна гуми, балансування, зберігання сезонних коліс.</p>
+      <article class="bg-paper p-3.5 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-ink text-accent sm:h-9 sm:w-9" aria-hidden="true"><svg class="h-4 w-4 sm:h-[18px] sm:w-[18px]"><use href="#i-tire"></use></svg></span>
+          <span class="font-mono text-[10px] font-medium text-ink/35" aria-hidden="true">08</span>
+        </div>
+        <h3 class="mt-2.5 text-[14px] font-bold tracking-[-0.01em] text-ink sm:mt-3 sm:text-[15px]">Шиномонтаж</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Заміна гуми, балансування, зберігання сезонних коліс.</p>
       </article>
+
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     04. ЦІНИ: орієнтовний прайс на темному тлі + картка 0 ₴
+============================================================ -->
+<section id="tsiny" class="bg-ink py-8 text-paper sm:py-11 lg:py-12">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-4 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+      <div>
+        <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/50">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent" aria-hidden="true"></span>
+          02 / Ціни
+        </p>
+        <h2 class="mt-2 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-paper">Орієнтовні ціни</h2>
+      </div>
+      <p class="max-w-sm text-[15px] leading-relaxed text-paper/60">Остаточну вартість називаємо після діагностики, до початку робіт.</p>
+    </div>
+
+    <div class="grid gap-4 sm:gap-5 lg:grid-cols-12">
+
+      <div class="lg:col-span-4" data-reveal>
+        <div class="flex h-full flex-col justify-between rounded-2xl bg-accent p-4 text-ink sm:p-5">
+          <div>
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/60">Діагностика</p>
+            <p class="mt-2 text-[clamp(2.5rem,5vw,3.5rem)] font-extrabold leading-none tracking-[-0.05em]">0 ₴</p>
+            <p class="mt-2.5 max-w-[26ch] text-sm font-medium leading-snug text-ink/75">коштує діагностика, якщо ремонт робите у нас</p>
+            <ul class="mt-4 hidden space-y-2 border-t border-ink/15 pt-3.5 text-[13px] font-medium text-ink/70 lg:block">
+              <li class="flex items-center justify-between gap-3"><span>Тривалість</span><span class="font-mono text-xs font-semibold text-ink">30–60 хв</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Звіт</span><span class="font-mono text-xs font-semibold text-ink">на руки</span></li>
+              <li class="flex items-center justify-between gap-3"><span>Фіксація ціни</span><span class="font-mono text-xs font-semibold text-ink">до робіт</span></li>
+            </ul>
+          </div>
+          <a href="#zapys" class="mt-4 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-ink px-4 sm:mt-5 sm:h-11 text-[13px] font-bold text-accent transition-colors hover:bg-ink/85">
+            Записатися на діагностику
+            <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8" data-reveal>
+        <div class="overflow-hidden rounded-2xl border border-paper/12 bg-paper/[0.04]">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-paper/10 px-4 py-2.5 sm:px-5">
+            <span class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-paper/45">Наряд № 0001 · середні ціни</span>
+            <span class="font-mono text-[10px] text-paper/40">Робота + матеріали</span>
+          </div>
+
+          <div class="divide-y divide-paper/10">
+            <div class="flex items-baseline gap-2 px-4 py-2 sm:gap-3 sm:px-5 sm:py-2.5">
+              <div class="min-w-0 flex-1 sm:flex-none">
+                <p class="text-[14px] font-medium text-paper sm:text-[15px]">Комп’ютерна діагностика</p>
+                <p class="mt-0.5 text-[11px] text-paper/45 sm:text-xs">читання помилок, звіт на руки</p>
+              </div>
+              <span class="hidden h-px min-w-4 flex-1 translate-y-[-3px] border-t border-dotted border-paper/20 sm:block" aria-hidden="true"></span>
+              <p class="shrink-0 whitespace-nowrap font-mono text-[13px] font-semibold tabular-nums text-accent sm:text-sm">від 400 ₴</p>
+            </div>
+            <div class="flex items-baseline gap-2 px-4 py-2 sm:gap-3 sm:px-5 sm:py-2.5">
+              <div class="min-w-0 flex-1 sm:flex-none">
+                <p class="text-[14px] font-medium text-paper sm:text-[15px]">Заміна масла та фільтра</p>
+                <p class="mt-0.5 text-[11px] text-paper/45 sm:text-xs">за 40 хвилин</p>
+              </div>
+              <span class="hidden h-px min-w-4 flex-1 translate-y-[-3px] border-t border-dotted border-paper/20 sm:block" aria-hidden="true"></span>
+              <p class="shrink-0 whitespace-nowrap font-mono text-[13px] font-semibold tabular-nums text-accent sm:text-sm">від 500 ₴</p>
+            </div>
+            <div class="flex items-baseline gap-2 px-4 py-2 sm:gap-3 sm:px-5 sm:py-2.5">
+              <div class="min-w-0 flex-1 sm:flex-none">
+                <p class="text-[14px] font-medium text-paper sm:text-[15px]">Заміна гальмівних колодок</p>
+                <p class="mt-0.5 text-[11px] text-paper/45 sm:text-xs">одна вісь</p>
+              </div>
+              <span class="hidden h-px min-w-4 flex-1 translate-y-[-3px] border-t border-dotted border-paper/20 sm:block" aria-hidden="true"></span>
+              <p class="shrink-0 whitespace-nowrap font-mono text-[13px] font-semibold tabular-nums text-accent sm:text-sm">від 900 ₴</p>
+            </div>
+            <div class="flex items-baseline gap-2 px-4 py-2 sm:gap-3 sm:px-5 sm:py-2.5">
+              <div class="min-w-0 flex-1 sm:flex-none">
+                <p class="text-[14px] font-medium text-paper sm:text-[15px]">Розвал-сходження</p>
+                <p class="mt-0.5 text-[11px] text-paper/45 sm:text-xs">на 3D-стенді</p>
+              </div>
+              <span class="hidden h-px min-w-4 flex-1 translate-y-[-3px] border-t border-dotted border-paper/20 sm:block" aria-hidden="true"></span>
+              <p class="shrink-0 whitespace-nowrap font-mono text-[13px] font-semibold tabular-nums text-accent sm:text-sm">від 700 ₴</p>
+            </div>
+            <div class="flex items-baseline gap-2 px-4 py-2 sm:gap-3 sm:px-5 sm:py-2.5">
+              <div class="min-w-0 flex-1 sm:flex-none">
+                <p class="text-[14px] font-medium text-paper sm:text-[15px]">Заміна ременя ГРМ</p>
+                <p class="mt-0.5 text-[11px] text-paper/45 sm:text-xs">з роликами та помпою</p>
+              </div>
+              <span class="hidden h-px min-w-4 flex-1 translate-y-[-3px] border-t border-dotted border-paper/20 sm:block" aria-hidden="true"></span>
+              <p class="shrink-0 whitespace-nowrap font-mono text-[13px] font-semibold tabular-nums text-accent sm:text-sm">від 3 500 ₴</p>
+            </div>
+            <div class="flex items-baseline gap-2 px-4 py-2 sm:gap-3 sm:px-5 sm:py-2.5">
+              <div class="min-w-0 flex-1 sm:flex-none">
+                <p class="text-[14px] font-medium text-paper sm:text-[15px]">Шиномонтаж</p>
+                <p class="mt-0.5 text-[11px] text-paper/45 sm:text-xs">4 колеса з балансуванням</p>
+              </div>
+              <span class="hidden h-px min-w-4 flex-1 translate-y-[-3px] border-t border-dotted border-paper/20 sm:block" aria-hidden="true"></span>
+              <p class="shrink-0 whitespace-nowrap font-mono text-[13px] font-semibold tabular-nums text-accent sm:text-sm">від 600 ₴</p>
+            </div>
+            <div class="flex items-baseline gap-2 px-4 py-2 sm:gap-3 sm:px-5 sm:py-2.5">
+              <div class="min-w-0 flex-1 sm:flex-none">
+                <p class="text-[14px] font-medium text-paper sm:text-[15px]">Заправка кондиціонера</p>
+                <p class="mt-0.5 text-[11px] text-paper/45 sm:text-xs">з перевіркою на герметичність</p>
+              </div>
+              <span class="hidden h-px min-w-4 flex-1 translate-y-[-3px] border-t border-dotted border-paper/20 sm:block" aria-hidden="true"></span>
+              <p class="shrink-0 whitespace-nowrap font-mono text-[13px] font-semibold tabular-nums text-accent sm:text-sm">від 800 ₴</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     05. ЦІНИ: орієнтовний прайс на темному тлі
+     05. ПРОЦЕС: чотири кроки від дзвінка до гарантії
 ============================================================ -->
-<section id="tsiny" class="relative overflow-hidden bg-ink py-12 text-paper sm:py-20 lg:py-24">
-  <div class="pointer-events-none absolute -right-24 top-24 hidden h-80 w-80 rotate-12 rounded-2xl border border-paper/[0.07] lg:block" aria-hidden="true"></div>
+<section id="yak" class="border-t border-ink/10 bg-paper py-8 sm:py-11 lg:py-12">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
 
-  <div class="relative mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
-
-    <div class="lg:col-span-4">
-      <p class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-paper/55">
-        <span class="h-1.5 w-1.5 shrink-0 rounded-sm bg-signal" aria-hidden="true"></span>
-        02 · Ціни
-      </p>
-      <h2 class="mt-4 font-display text-[clamp(1.7rem,4.2vw,2.7rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-paper">Орієнтовні ціни</h2>
-      <p class="mt-4 max-w-md text-base leading-relaxed text-paper/60">Остаточну вартість називаємо після діагностики, до початку робіт.</p>
-
-      <div class="mt-8 rounded-2xl border border-paper/15 bg-paper/[0.03] p-5 sm:p-6">
-        <p class="font-display text-4xl font-semibold tracking-[-0.04em] text-signal">0 ₴</p>
-        <p class="mt-2.5 max-w-[24ch] text-sm leading-relaxed text-paper/70">коштує діагностика, якщо ремонт робите у нас</p>
-        <a href="#zapys" class="mt-5 inline-flex items-center gap-2 font-display text-[12px] font-semibold text-paper underline decoration-signal decoration-2 underline-offset-[6px] transition-colors hover:text-signal">
-          Записатися на діагностику
-          <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-        </a>
+    <div class="mb-4 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+      <div>
+        <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent ring-1 ring-ink/15" aria-hidden="true"></span>
+          03 / Процес
+        </p>
+        <h2 class="mt-2 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">Як ми працюємо</h2>
       </div>
+      <p class="max-w-sm text-[15px] leading-relaxed text-ink/60">Чотири кроки від дзвінка до ключів у ваших руках.</p>
     </div>
 
-    <div class="lg:col-span-8">
-      <div class="overflow-hidden rounded-2xl border border-paper/15 bg-paper/[0.03]">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-paper/15 px-5 py-4 sm:px-7">
-          <span class="font-display text-[11px] font-medium uppercase tracking-[0.16em] text-paper/50">Наряд № 0001 · середні ціни по сервісу</span>
-          <span class="text-xs text-paper/40">Робота + матеріали</span>
+    <ol class="stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <li class="rounded-xl border border-ink/12 bg-white/50 p-4 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-semibold text-ink/40">01</span>
+          <svg class="h-5 w-5 text-ink/70" aria-hidden="true"><use href="#i-phone"></use></svg>
         </div>
-
-        <div class="divide-y divide-paper/10">
-          <div class="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-7 sm:py-[18px]">
-            <div><p class="text-[15px] font-medium text-paper">Комп’ютерна діагностика</p><p class="mt-0.5 text-xs text-paper/45">читання помилок, звіт на руки</p></div>
-            <p class="whitespace-nowrap font-display text-[15px] font-medium tabular-nums text-signal sm:text-base">від 400 ₴</p>
-          </div>
-          <div class="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-7 sm:py-[18px]">
-            <div><p class="text-[15px] font-medium text-paper">Заміна масла та фільтра</p><p class="mt-0.5 text-xs text-paper/45">за 40 хвилин</p></div>
-            <p class="whitespace-nowrap font-display text-[15px] font-medium tabular-nums text-signal sm:text-base">від 500 ₴</p>
-          </div>
-          <div class="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-7 sm:py-[18px]">
-            <div><p class="text-[15px] font-medium text-paper">Заміна гальмівних колодок</p><p class="mt-0.5 text-xs text-paper/45">одна вісь</p></div>
-            <p class="whitespace-nowrap font-display text-[15px] font-medium tabular-nums text-signal sm:text-base">від 900 ₴</p>
-          </div>
-          <div class="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-7 sm:py-[18px]">
-            <div><p class="text-[15px] font-medium text-paper">Розвал-сходження</p><p class="mt-0.5 text-xs text-paper/45">на 3D-стенді</p></div>
-            <p class="whitespace-nowrap font-display text-[15px] font-medium tabular-nums text-signal sm:text-base">від 700 ₴</p>
-          </div>
-          <div class="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-7 sm:py-[18px]">
-            <div><p class="text-[15px] font-medium text-paper">Заміна ременя ГРМ</p><p class="mt-0.5 text-xs text-paper/45">з роликами та помпою</p></div>
-            <p class="whitespace-nowrap font-display text-[15px] font-medium tabular-nums text-signal sm:text-base">від 3 500 ₴</p>
-          </div>
-          <div class="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-7 sm:py-[18px]">
-            <div><p class="text-[15px] font-medium text-paper">Шиномонтаж</p><p class="mt-0.5 text-xs text-paper/45">4 колеса з балансуванням</p></div>
-            <p class="whitespace-nowrap font-display text-[15px] font-medium tabular-nums text-signal sm:text-base">від 600 ₴</p>
-          </div>
-          <div class="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:px-7 sm:py-[18px]">
-            <div><p class="text-[15px] font-medium text-paper">Заправка кондиціонера</p><p class="mt-0.5 text-xs text-paper/45">з перевіркою на герметичність</p></div>
-            <p class="whitespace-nowrap font-display text-[15px] font-medium tabular-nums text-signal sm:text-base">від 800 ₴</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============================================================
-     06. ПРОЦЕС: чотири кроки від дзвінка до ключів
-============================================================ -->
-<section id="yak" class="bg-paper py-12 sm:py-20 lg:py-24">
-  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-
-    <div class="mb-7 flex flex-col gap-4 sm:mb-11">
-      <p class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/55">
-        <span class="h-1.5 w-1.5 shrink-0 rounded-sm bg-signal" aria-hidden="true"></span>
-        03 · Як ми працюємо
-      </p>
-      <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-        <h2 class="font-display text-[clamp(1.7rem,4.2vw,2.7rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">Як ми працюємо</h2>
-        <p class="max-w-md text-base leading-relaxed text-ink/60">Чотири кроки від дзвінка до ключів у ваших руках.</p>
-      </div>
-    </div>
-
-    <ol class="border-t border-ink/15 sm:grid sm:grid-cols-2 sm:gap-4 sm:border-t-0 lg:grid-cols-4 lg:gap-5">
-      <li class="border-b border-ink/15 py-4 sm:rounded-2xl sm:border sm:border-ink/12 sm:bg-paper sm:p-6">
-        <div class="flex items-start gap-4 sm:block">
-          <div class="flex w-9 shrink-0 items-start sm:w-auto sm:items-center sm:justify-between">
-            <span class="font-display text-2xl font-semibold leading-none tracking-[-0.04em] text-signal sm:text-3xl">01</span>
-            <svg class="hidden h-5 w-5 text-ink/40 sm:block" aria-hidden="true"><use href="#i-phone"></use></svg>
-          </div>
-          <div class="sm:mt-6">
-            <h3 class="font-display text-base font-semibold tracking-[-0.02em] text-ink">Запис</h3>
-            <p class="mt-1 text-sm leading-relaxed text-ink/60 sm:mt-2">Телефоном або через форму. Підбираємо зручний час.</p>
-          </div>
-        </div>
+        <h3 class="mt-3.5 text-[15px] font-bold tracking-[-0.01em] text-ink">Запис</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Телефоном або через форму. Підбираємо зручний час.</p>
       </li>
-      <li class="border-b border-ink/15 py-4 sm:rounded-2xl sm:border sm:border-ink/12 sm:bg-paper sm:p-6">
-        <div class="flex items-start gap-4 sm:block">
-          <div class="flex w-9 shrink-0 items-start sm:w-auto sm:items-center sm:justify-between">
-            <span class="font-display text-2xl font-semibold leading-none tracking-[-0.04em] text-signal sm:text-3xl">02</span>
-            <svg class="hidden h-5 w-5 text-ink/40 sm:block" aria-hidden="true"><use href="#i-gauge"></use></svg>
-          </div>
-          <div class="sm:mt-6">
-            <h3 class="font-display text-base font-semibold tracking-[-0.02em] text-ink">Діагностика</h3>
-            <p class="mt-1 text-sm leading-relaxed text-ink/60 sm:mt-2">Знаходимо причину, фотографуємо проблемні вузли.</p>
-          </div>
+      <li class="rounded-xl border border-ink/12 bg-white/50 p-4 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-semibold text-ink/40">02</span>
+          <svg class="h-5 w-5 text-ink/70" aria-hidden="true"><use href="#i-gauge"></use></svg>
         </div>
+        <h3 class="mt-3.5 text-[15px] font-bold tracking-[-0.01em] text-ink">Діагностика</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Знаходимо причину, фотографуємо проблемні вузли.</p>
       </li>
-      <li class="border-b border-ink/15 py-4 sm:rounded-2xl sm:border sm:border-ink/12 sm:bg-paper sm:p-6">
-        <div class="flex items-start gap-4 sm:block">
-          <div class="flex w-9 shrink-0 items-start sm:w-auto sm:items-center sm:justify-between">
-            <span class="font-display text-2xl font-semibold leading-none tracking-[-0.04em] text-signal sm:text-3xl">03</span>
-            <svg class="hidden h-5 w-5 text-ink/40 sm:block" aria-hidden="true"><use href="#i-receipt"></use></svg>
-          </div>
-          <div class="sm:mt-6">
-            <h3 class="font-display text-base font-semibold tracking-[-0.02em] text-ink">Кошторис</h3>
-            <p class="mt-1 text-sm leading-relaxed text-ink/60 sm:mt-2">Узгоджуємо роботи та запчастини, нічого без вашого дзвінка.</p>
-          </div>
+      <li class="rounded-xl border border-ink/12 bg-white/50 p-4 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-semibold text-ink/40">03</span>
+          <svg class="h-5 w-5 text-ink/70" aria-hidden="true"><use href="#i-receipt"></use></svg>
         </div>
+        <h3 class="mt-3.5 text-[15px] font-bold tracking-[-0.01em] text-ink">Кошторис</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Узгоджуємо роботи та запчастини, нічого без вашого дзвінка.</p>
       </li>
-      <li class="border-b border-ink/15 py-4 sm:rounded-2xl sm:border sm:border-ink/12 sm:bg-paper sm:p-6">
-        <div class="flex items-start gap-4 sm:block">
-          <div class="flex w-9 shrink-0 items-start sm:w-auto sm:items-center sm:justify-between">
-            <span class="font-display text-2xl font-semibold leading-none tracking-[-0.04em] text-signal sm:text-3xl">04</span>
-            <svg class="hidden h-5 w-5 text-ink/40 sm:block" aria-hidden="true"><use href="#i-shield"></use></svg>
-          </div>
-          <div class="sm:mt-6">
-            <h3 class="font-display text-base font-semibold tracking-[-0.02em] text-ink">Ремонт і гарантія</h3>
-            <p class="mt-1 text-sm leading-relaxed text-ink/60 sm:mt-2">Виконуємо роботу, видаємо акт та гарантійний талон.</p>
-          </div>
+      <li class="rounded-xl border border-ink/12 bg-white/50 p-4 sm:p-5" data-reveal>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] font-semibold text-ink/40">04</span>
+          <svg class="h-5 w-5 text-ink/70" aria-hidden="true"><use href="#i-shield"></use></svg>
         </div>
+        <h3 class="mt-3.5 text-[15px] font-bold tracking-[-0.01em] text-ink">Ремонт і гарантія</h3>
+        <p class="mt-0.5 text-xs leading-snug text-ink/60 sm:mt-1 sm:text-[13px]">Виконуємо роботу, видаємо акт та гарантійний талон.</p>
       </li>
     </ol>
 
   </div>
 </section>
-
 <!-- ============================================================
-     07. ЧОМУ MBS: три переваги поверх фото цеху
+     06. ЧОМУ MBS: три переваги + слот під фото цеху
 ============================================================ -->
-<section class="relative overflow-hidden bg-ink py-10 text-paper sm:py-14 lg:py-20">
-  <img src="img/auto-tools.jpg" width="1280" height="855" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover object-[70%_center] grayscale contrast-105">
-  <div class="absolute inset-0 bg-ink/85" aria-hidden="true"></div>
-  <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/25" aria-hidden="true"></div>
+<section class="border-t border-ink/10 bg-paper py-8 sm:py-11 lg:py-12">
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
 
-  <div class="relative mx-auto grid w-full max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-3 lg:gap-10 lg:px-10">
-    <div class="border-l-2 border-signal pl-5 sm:pl-6">
-      <span class="font-display text-[11px] font-medium tracking-[0.18em] text-paper/40" aria-hidden="true">01</span>
-      <h3 class="mt-2 font-display text-lg font-semibold tracking-[-0.02em] text-paper sm:text-xl">Гарантія 6 місяців</h3>
-      <p class="mt-2 max-w-xs text-sm leading-relaxed text-paper/65">На виконані роботи та встановлені запчастини.</p>
-    </div>
-    <div class="border-l-2 border-signal pl-5 sm:pl-6">
-      <span class="font-display text-[11px] font-medium tracking-[0.18em] text-paper/40" aria-hidden="true">02</span>
-      <h3 class="mt-2 font-display text-lg font-semibold tracking-[-0.02em] text-paper sm:text-xl">Чесний кошторис</h3>
-      <p class="mt-2 max-w-xs text-sm leading-relaxed text-paper/65">Нічого додаткового без вашої згоди.</p>
-    </div>
-    <div class="border-l-2 border-signal pl-5 sm:pl-6">
-      <span class="font-display text-[11px] font-medium tracking-[0.18em] text-paper/40" aria-hidden="true">03</span>
-      <h3 class="mt-2 font-display text-lg font-semibold tracking-[-0.02em] text-paper sm:text-xl">Фото ремонту</h3>
-      <p class="mt-2 max-w-xs text-sm leading-relaxed text-paper/65">Надсилаємо в месенджер, що саме змінили.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     08. ВІДГУКИ: три цитати клієнтів
-============================================================ -->
-<section id="vidhuky" class="bg-paper py-12 sm:py-20 lg:py-24">
-  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-
-    <div class="mb-7 flex flex-col gap-5 sm:mb-11 lg:flex-row lg:items-end lg:justify-between">
-      <div>
-        <p class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/55">
-          <span class="h-1.5 w-1.5 shrink-0 rounded-sm bg-signal" aria-hidden="true"></span>
-          04 · Відгуки
-        </p>
-        <h2 class="mt-4 font-display text-[clamp(1.7rem,4.2vw,2.7rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">Відгуки клієнтів</h2>
-        <p class="mt-3 max-w-xl text-base leading-relaxed text-ink/60">Середня оцінка 4,9 з 5 на основі 214 відгуків.</p>
-      </div>
-      <div class="flex items-center gap-3 self-start lg:self-auto">
-        <span class="flex gap-0.5 text-signal" aria-hidden="true">
-          <svg class="h-4 w-4"><use href="#i-star"></use></svg>
-          <svg class="h-4 w-4"><use href="#i-star"></use></svg>
-          <svg class="h-4 w-4"><use href="#i-star"></use></svg>
-          <svg class="h-4 w-4"><use href="#i-star"></use></svg>
-          <svg class="h-4 w-4"><use href="#i-star"></use></svg>
-        </span>
-        <span class="font-display text-sm font-medium text-ink">4,9 / 5</span>
+    <div class="lg:col-span-5" data-reveal>
+      <!-- Слот під фото цеху: замініть блок .ph на <img class="aspect-[16/10] w-full rounded-2xl object-cover lg:aspect-[4/3]" src="img/auto-tools.jpg" alt="..."> -->
+      <div class="ph ph-dark aspect-[2/1] w-full lg:aspect-[4/3]" role="img" aria-label="Слот для фото 02: тут буде фото інструментів або підйомника в цеху MBS, файл img/auto-tools.jpg">
+        <span class="grid h-10 w-10 place-items-center rounded-lg bg-accent text-ink" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-image"></use></svg></span>
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/60">Фото 02 · обладнання</p>
+        <p class="max-w-[28ch] text-sm font-semibold leading-snug text-paper/85 sm:text-[15px]">Тут буде фото інструментів або підйомника</p>
+        <p class="font-mono text-[10px] text-paper/55">img/auto-tools.jpg · 1280×855</p>
       </div>
     </div>
 
-    <div class="grid gap-5 md:grid-cols-3">
-      <figure class="flex flex-col rounded-2xl border border-ink/12 bg-paper p-5 sm:p-7">
-        <div class="flex items-center justify-between">
-          <svg class="h-7 w-7 text-signal" aria-hidden="true"><use href="#i-quote"></use></svg>
-          <span class="flex gap-0.5 text-signal" role="img" aria-label="Оцінка 5 з 5">
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-          </span>
-        </div>
-        <blockquote class="mt-3.5 flex-1 text-[14px] leading-relaxed text-ink/80 sm:mt-4 sm:text-[15px]">Назвали ціну до ремонту й не вийшли за неї ні на гривню. Фото замінених деталей надіслали того ж дня.</blockquote>
-        <figcaption class="mt-5 flex items-center gap-3 border-t border-ink/10 pt-3.5 sm:mt-6 sm:pt-4">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink font-display text-xs font-semibold text-paper" aria-hidden="true">А</span>
-          <span><span class="block font-display text-[13px] font-semibold text-ink">Андрій</span><span class="mt-0.5 block text-xs text-ink/50">Skoda Octavia</span></span>
-        </figcaption>
-      </figure>
-
-      <figure class="flex flex-col rounded-2xl border border-ink/12 bg-paper p-5 sm:p-7">
-        <div class="flex items-center justify-between">
-          <svg class="h-7 w-7 text-signal" aria-hidden="true"><use href="#i-quote"></use></svg>
-          <span class="flex gap-0.5 text-signal" role="img" aria-label="Оцінка 5 з 5">
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-          </span>
-        </div>
-        <blockquote class="mt-3.5 flex-1 text-[14px] leading-relaxed text-ink/80 sm:mt-4 sm:text-[15px]">Знайшли причину стуку в підвісці, яку не могли знайти в двох інших сервісах.</blockquote>
-        <figcaption class="mt-5 flex items-center gap-3 border-t border-ink/10 pt-3.5 sm:mt-6 sm:pt-4">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink font-display text-xs font-semibold text-paper" aria-hidden="true">С</span>
-          <span><span class="block font-display text-[13px] font-semibold text-ink">Світлана</span><span class="mt-0.5 block text-xs text-ink/50">Toyota RAV4</span></span>
-        </figcaption>
-      </figure>
-
-      <figure class="flex flex-col rounded-2xl border border-ink/12 bg-paper p-5 sm:p-7">
-        <div class="flex items-center justify-between">
-          <svg class="h-7 w-7 text-signal" aria-hidden="true"><use href="#i-quote"></use></svg>
-          <span class="flex gap-0.5 text-signal" role="img" aria-label="Оцінка 5 з 5">
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-            <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-star"></use></svg>
-          </span>
-        </div>
-        <blockquote class="mt-3.5 flex-1 text-[14px] leading-relaxed text-ink/80 sm:mt-4 sm:text-[15px]">Зручно, що записали на конкретний час і зробили все за півдня.</blockquote>
-        <figcaption class="mt-5 flex items-center gap-3 border-t border-ink/10 pt-3.5 sm:mt-6 sm:pt-4">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink font-display text-xs font-semibold text-paper" aria-hidden="true">О</span>
-          <span><span class="block font-display text-[13px] font-semibold text-ink">Олег</span><span class="mt-0.5 block text-xs text-ink/50">Volkswagen Passat</span></span>
-        </figcaption>
-      </figure>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============================================================
-     09. ЗАПИС: контакти й форма заявки (ім'я, телефон, авто)
-============================================================ -->
-<section id="zapys" class="relative overflow-hidden bg-ink py-12 text-paper sm:py-20 lg:py-24">
-  <div class="pointer-events-none absolute -left-24 bottom-10 hidden h-72 w-72 -rotate-6 rounded-2xl border border-paper/[0.07] lg:block" aria-hidden="true"></div>
-
-  <div class="relative mx-auto grid w-full max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-10">
-
-    <div class="lg:col-span-5">
-      <p class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-paper/55">
-        <span class="h-1.5 w-1.5 shrink-0 rounded-sm bg-signal" aria-hidden="true"></span>
-        05 · Запис
+    <div class="lg:col-span-7" data-reveal>
+      <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50">
+        <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent ring-1 ring-ink/15" aria-hidden="true"></span>
+        04 / Чому MBS
       </p>
-      <h2 class="mt-4 font-display text-[clamp(1.7rem,4.2vw,2.7rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-paper">Запис на сервіс</h2>
-      <p class="mt-4 max-w-md text-base leading-relaxed text-paper/65">Залиште номер, і ми зателефонуємо, щоб узгодити зручний час. Дзвінок безкоштовний.</p>
+      <h2 class="mt-2 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">Чому нас обирають</h2>
 
-      <ul class="mt-6 space-y-4 sm:mt-8 sm:space-y-5">
-        <li class="flex items-start gap-3.5">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-paper/15 text-signal sm:h-10 sm:w-10" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-phone"></use></svg></span>
+      <ul class="mt-4 divide-y divide-ink/10">
+        <li class="flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink text-accent" aria-hidden="true"><svg class="h-[18px] w-[18px]"><use href="#i-shield"></use></svg></span>
           <div>
-            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/45">Телефон</p>
-            <a href="tel:+380968107800" class="mt-1 block whitespace-nowrap font-display text-[15px] font-medium tabular-nums tracking-[-0.01em] text-paper transition-colors hover:text-signal">+380&nbsp;96&nbsp;810&nbsp;78&nbsp;00</a>
+            <h3 class="text-[15px] font-bold tracking-[-0.01em] text-ink">Гарантія 6 місяців</h3>
+            <p class="mt-0.5 text-[13px] leading-snug text-ink/60">На виконані роботи та встановлені запчастини.</p>
           </div>
         </li>
-        <li class="flex items-start gap-3.5">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-paper/15 text-signal sm:h-10 sm:w-10" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-clock"></use></svg></span>
+        <li class="flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink text-accent" aria-hidden="true"><svg class="h-[18px] w-[18px]"><use href="#i-receipt"></use></svg></span>
           <div>
-            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/45">Графік роботи</p>
-            <p class="mt-1 text-[15px] font-medium text-paper">Пн–Сб · 09:00–19:00</p>
-            <p class="mt-1 text-xs text-paper/50">Неділя — вихідний</p>
+            <h3 class="text-[15px] font-bold tracking-[-0.01em] text-ink">Чесний кошторис</h3>
+            <p class="mt-0.5 text-[13px] leading-snug text-ink/60">Нічого додаткового без вашої згоди.</p>
           </div>
         </li>
-        <li class="hidden items-start gap-3.5 sm:flex">
-          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-paper/15 text-signal sm:h-10 sm:w-10" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-pin"></use></svg></span>
+        <li class="flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink text-accent" aria-hidden="true"><svg class="h-[18px] w-[18px]"><use href="#i-camera"></use></svg></span>
           <div>
-            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/45">Адреса</p>
-            <p class="mt-1 text-[15px] font-medium text-paper">Львів, вул. Богданівська, 11а</p>
+            <h3 class="text-[15px] font-bold tracking-[-0.01em] text-ink">Фото ремонту</h3>
+            <p class="mt-0.5 text-[13px] leading-snug text-ink/60">Надсилаємо в месенджер, що саме змінили.</p>
           </div>
         </li>
       </ul>
     </div>
 
-    <div class="lg:col-span-7">
-      <div class="relative">
-        <div class="absolute -bottom-2.5 -right-2.5 hidden h-full w-full rounded-2xl border border-signal/50 sm:block" aria-hidden="true"></div>
+  </div>
+</section>
 
-        <div class="relative rounded-2xl bg-paper p-5 text-ink sm:p-7 lg:p-8">
-          <div class="flex items-start justify-between gap-4">
+<!-- ============================================================
+     07. ВІДГУКИ: три цитати, на мобільному — свайп-стрічка
+============================================================ -->
+<section id="vidhuky" class="border-t border-ink/10 bg-paper py-8 sm:py-11 lg:py-12">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-4 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+      <div>
+        <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent ring-1 ring-ink/15" aria-hidden="true"></span>
+          05 / Відгуки
+        </p>
+        <h2 class="mt-2 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">Відгуки клієнтів</h2>
+        <p class="mt-2 max-w-xl text-[15px] leading-relaxed text-ink/60">Середня оцінка 4,9 з 5 на основі 214 відгуків.</p>
+      </div>
+      <div class="flex items-center gap-2.5 self-start sm:self-auto">
+        <span class="flex gap-0.5" aria-hidden="true">
+          <svg class="h-4 w-4 fill-accent stroke-ink/25"><use href="#i-star"></use></svg>
+          <svg class="h-4 w-4 fill-accent stroke-ink/25"><use href="#i-star"></use></svg>
+          <svg class="h-4 w-4 fill-accent stroke-ink/25"><use href="#i-star"></use></svg>
+          <svg class="h-4 w-4 fill-accent stroke-ink/25"><use href="#i-star"></use></svg>
+          <svg class="h-4 w-4 fill-accent stroke-ink/25"><use href="#i-star"></use></svg>
+        </span>
+        <span class="font-mono text-[13px] font-semibold text-ink">4,9 / 5</span>
+      </div>
+    </div>
+
+    <p class="mb-2.5 flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink/45 sm:hidden">
+      Гортайте картки вбік
+      <svg class="h-3 w-3" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+    </p>
+
+    <div class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0" data-reveal>
+
+      <figure class="flex min-w-[86%] snap-start flex-col rounded-2xl border border-ink/12 bg-white/50 p-4 sm:min-w-0 sm:p-5">
+        <div class="flex items-center justify-between">
+          <svg class="h-5 w-5 text-ink/25" aria-hidden="true"><use href="#i-quote"></use></svg>
+          <span class="flex gap-0.5" role="img" aria-label="Оцінка 5 з 5">
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+          </span>
+        </div>
+        <blockquote class="mt-3 flex-1 text-[14px] leading-relaxed text-ink/80">Назвали ціну до ремонту й не вийшли за неї ні на гривню. Фото замінених деталей надіслали того ж дня.</blockquote>
+        <figcaption class="mt-4 flex items-center gap-2.5 border-t border-ink/10 pt-3">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink text-xs font-bold text-accent" aria-hidden="true">А</span>
+          <span><span class="block text-[13px] font-bold text-ink">Андрій</span><span class="mt-0.5 block font-mono text-[10px] text-ink/50">Skoda Octavia</span></span>
+        </figcaption>
+      </figure>
+
+      <figure class="flex min-w-[86%] snap-start flex-col rounded-2xl border border-ink/12 bg-white/50 p-4 sm:min-w-0 sm:p-5">
+        <div class="flex items-center justify-between">
+          <svg class="h-5 w-5 text-ink/25" aria-hidden="true"><use href="#i-quote"></use></svg>
+          <span class="flex gap-0.5" role="img" aria-label="Оцінка 5 з 5">
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+          </span>
+        </div>
+        <blockquote class="mt-3 flex-1 text-[14px] leading-relaxed text-ink/80">Знайшли причину стуку в підвісці, яку не могли знайти в двох інших сервісах.</blockquote>
+        <figcaption class="mt-4 flex items-center gap-2.5 border-t border-ink/10 pt-3">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink text-xs font-bold text-accent" aria-hidden="true">С</span>
+          <span><span class="block text-[13px] font-bold text-ink">Світлана</span><span class="mt-0.5 block font-mono text-[10px] text-ink/50">Toyota RAV4</span></span>
+        </figcaption>
+      </figure>
+
+      <figure class="flex min-w-[86%] snap-start flex-col rounded-2xl border border-ink/12 bg-white/50 p-4 sm:min-w-0 sm:p-5">
+        <div class="flex items-center justify-between">
+          <svg class="h-5 w-5 text-ink/25" aria-hidden="true"><use href="#i-quote"></use></svg>
+          <span class="flex gap-0.5" role="img" aria-label="Оцінка 5 з 5">
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+            <svg class="h-3.5 w-3.5 fill-accent stroke-ink/25" aria-hidden="true"><use href="#i-star"></use></svg>
+          </span>
+        </div>
+        <blockquote class="mt-3 flex-1 text-[14px] leading-relaxed text-ink/80">Зручно, що записали на конкретний час і зробили все за півдня.</blockquote>
+        <figcaption class="mt-4 flex items-center gap-2.5 border-t border-ink/10 pt-3">
+          <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink text-xs font-bold text-accent" aria-hidden="true">О</span>
+          <span><span class="block text-[13px] font-bold text-ink">Олег</span><span class="mt-0.5 block font-mono text-[10px] text-ink/50">Volkswagen Passat</span></span>
+        </figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     08. ЗАПИС: контакти, слот під мапу/вхід і форма заявки
+============================================================ -->
+<section id="zapys" class="border-t border-paper/10 bg-ink py-8 text-paper sm:py-11 lg:py-12">
+  <div class="mx-auto grid w-full max-w-6xl gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-10 lg:px-8">
+
+    <div class="lg:col-span-5" data-reveal>
+      <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/50">
+        <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent" aria-hidden="true"></span>
+        06 / Запис
+      </p>
+      <h2 class="mt-2 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-paper">Записатися на сервіс</h2>
+      <p class="mt-2.5 max-w-md text-[15px] leading-relaxed text-paper/65">Залиште номер, і ми зателефонуємо, щоб узгодити зручний час. Дзвінок безкоштовний.</p>
+
+      <ul class="mt-5 space-y-3">
+        <li class="flex items-center gap-3">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-paper/15 text-accent" aria-hidden="true"><svg class="h-4 w-4"><use href="#i-phone"></use></svg></span>
+          <div>
+            <p class="font-mono text-[9.5px] font-semibold uppercase tracking-[0.16em] text-paper/45">Телефон</p>
+            <a href="tel:+380968107800" class="mt-0.5 block whitespace-nowrap text-[15px] font-bold tabular-nums text-paper transition-colors hover:text-accent">+380&nbsp;96&nbsp;810&nbsp;78&nbsp;00</a>
+          </div>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-paper/15 text-accent" aria-hidden="true"><svg class="h-4 w-4"><use href="#i-clock"></use></svg></span>
+          <div>
+            <p class="font-mono text-[9.5px] font-semibold uppercase tracking-[0.16em] text-paper/45">Графік роботи</p>
+            <p class="mt-0.5 text-[14px] font-semibold text-paper">Пн–Сб · 09:00–19:00</p>
+            <p class="mt-0.5 text-xs text-paper/50">Неділя — вихідний</p>
+          </div>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-paper/15 text-accent" aria-hidden="true"><svg class="h-4 w-4"><use href="#i-pin"></use></svg></span>
+          <div>
+            <p class="font-mono text-[9.5px] font-semibold uppercase tracking-[0.16em] text-paper/45">Адреса</p>
+            <p class="mt-0.5 text-[14px] font-semibold text-paper">Львів, вул. Богданівська, 11а</p>
+          </div>
+        </li>
+      </ul>
+
+      <!-- Слот під мапу або фото входу: замініть блок .ph на <img class="aspect-[2/1] w-full rounded-2xl object-cover" src="img/auto-map.jpg" alt="..."> -->
+      <div class="ph ph-dark mt-4 aspect-[5/2] w-full sm:mt-5" role="img" aria-label="Слот для фото 03: тут буде фото входу або мапа проїзду до MBS, файл img/auto-map.jpg">
+        <span class="grid h-9 w-9 place-items-center rounded-lg bg-accent text-ink" aria-hidden="true"><svg class="h-[18px] w-[18px]"><use href="#i-image"></use></svg></span>
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/60">Фото 03 · вхід / мапа</p>
+        <p class="max-w-[30ch] text-[13px] font-semibold leading-snug text-paper/85 sm:text-sm">Тут буде фото входу або мапа проїзду</p>
+        <p class="font-mono text-[10px] text-paper/55">img/auto-map.jpg · 1200×675</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7" data-reveal>
+      <div class="rounded-2xl bg-paper p-4 text-ink sm:p-6 lg:p-7">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-extrabold tracking-[-0.025em] sm:text-xl">Заявка на запис</h3>
+            <p class="mt-1 text-[13px] leading-relaxed text-ink/60">Залиште контакти — передзвонимо й узгодимо час.</p>
+          </div>
+          <span class="hidden h-10 w-10 shrink-0 place-items-center rounded-lg bg-ink text-accent sm:grid" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-receipt"></use></svg></span>
+        </div>
+
+        <form id="lead-form-el" class="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3" novalidate>
+
+          <!-- Пастка для ботів: приховане поле, яке заповнюють лише автомати -->
+          <input id="website" name="website" type="text" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div>
+            <label for="name" class="mb-1 block text-[13px] font-semibold text-ink">Ім’я</label>
+            <input id="name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Ваше ім’я" aria-describedby="name-error" class="w-full rounded-lg border border-ink/20 bg-transparent px-3.5 py-2.5 text-base text-ink placeholder:text-ink/40 transition-colors focus:border-ink focus:ring-2 focus:ring-accent/70">
+            <p id="name-error" class="mt-1.5 hidden rounded-lg bg-accent px-3 py-2 text-xs font-medium text-ink" role="alert"></p>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
             <div>
-              <h3 class="font-display text-xl font-semibold tracking-[-0.025em] sm:text-2xl">Заявка на запис</h3>
-              <p class="mt-2 text-sm leading-relaxed text-ink/60">Залиште контакти — передзвонимо й узгодимо час.</p>
+              <label for="phone" class="mb-1 block text-[13px] font-semibold text-ink">Телефон</label>
+              <input id="phone" name="phone" type="tel" required inputmode="tel" maxlength="19" autocomplete="tel" placeholder="+380 (__) ___-__-__" aria-describedby="phone-error" class="w-full rounded-lg border border-ink/20 bg-transparent px-3.5 py-2.5 text-base tabular-nums text-ink placeholder:text-ink/40 transition-colors focus:border-ink focus:ring-2 focus:ring-accent/70">
+              <p id="phone-error" class="mt-1.5 hidden rounded-lg bg-accent px-3 py-2 text-xs font-medium text-ink" role="alert"></p>
             </div>
-            <span class="hidden h-11 w-11 shrink-0 place-items-center rounded-xl bg-ink text-signal sm:grid" aria-hidden="true"><svg class="h-5 w-5"><use href="#i-receipt"></use></svg></span>
+            <div>
+              <label for="car" class="mb-1 block text-[13px] font-semibold text-ink">Марка та модель авто</label>
+              <input id="car" name="car" type="text" required minlength="3" autocomplete="off" placeholder="Наприклад, Skoda Octavia" aria-describedby="car-error" class="w-full rounded-lg border border-ink/20 bg-transparent px-3.5 py-2.5 text-base text-ink placeholder:text-ink/40 transition-colors focus:border-ink focus:ring-2 focus:ring-accent/70">
+              <p id="car-error" class="mt-1.5 hidden rounded-lg bg-accent px-3 py-2 text-xs font-medium text-ink" role="alert"></p>
+            </div>
           </div>
 
-          <form id="lead-form-el" class="mt-5 space-y-3.5 sm:mt-6 sm:space-y-4" novalidate>
+          <button id="lead-submit" type="submit" class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 sm:h-12 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-accent disabled:cursor-wait disabled:opacity-60">
+            <span id="lead-submit-label">Записатися</span>
+            <svg id="lead-arrow" class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            <svg id="lead-spinner" class="hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.25" stroke-width="3"></circle>
+              <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+            </svg>
+          </button>
 
-            <!-- Пастка для ботів: приховане поле, яке заповнюють лише автомати -->
-            <input id="website" name="website" type="text" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p id="lead-form-error" class="hidden rounded-lg border border-ink bg-accent/20 px-3.5 py-2.5 text-[13px] font-medium text-ink" role="alert"></p>
 
-            <div>
-              <label for="name" class="mb-1.5 block text-sm font-medium text-ink">Ім’я</label>
-              <input id="name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="Ваше ім’я" aria-describedby="name-error" class="w-full rounded-xl border border-ink/20 bg-transparent px-4 py-3 text-base text-ink placeholder:text-ink/40 transition-colors focus:border-ink focus:ring-2 focus:ring-signal/35">
-              <p id="name-error" class="mt-2 hidden rounded-lg bg-signal px-3 py-2 text-xs font-medium text-ink" role="alert"></p>
-            </div>
-            <div class="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label for="phone" class="mb-1.5 block text-sm font-medium text-ink">Телефон</label>
-                <input id="phone" name="phone" type="tel" required inputmode="tel" maxlength="19" autocomplete="tel" placeholder="+380 (__) ___-__-__" aria-describedby="phone-error" class="w-full rounded-xl border border-ink/20 bg-transparent px-4 py-3 text-base tabular-nums text-ink placeholder:text-ink/40 transition-colors focus:border-ink focus:ring-2 focus:ring-signal/35">
-                <p id="phone-error" class="mt-2 hidden rounded-lg bg-signal px-3 py-2 text-xs font-medium text-ink" role="alert"></p>
-              </div>
-              <div>
-                <label for="car" class="mb-1.5 block text-sm font-medium text-ink">Марка та модель авто</label>
-                <input id="car" name="car" type="text" required minlength="3" autocomplete="off" placeholder="Наприклад, Skoda Octavia" aria-describedby="car-error" class="w-full rounded-xl border border-ink/20 bg-transparent px-4 py-3 text-base text-ink placeholder:text-ink/40 transition-colors focus:border-ink focus:ring-2 focus:ring-signal/35">
-                <p id="car-error" class="mt-2 hidden rounded-lg bg-signal px-3 py-2 text-xs font-medium text-ink" role="alert"></p>
-              </div>
-            </div>
+          <p class="flex items-start gap-2 text-[11.5px] leading-relaxed text-ink/55">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-ink/45" aria-hidden="true"><use href="#i-lock"></use></svg>
+            <span>Натискаючи кнопку, ви погоджуєтесь на обробку даних для запису. Ми не надсилаємо спам і не передаємо номер третім особам.</span>
+          </p>
+        </form>
 
-            <button id="lead-submit" type="submit" class="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-signal px-5 font-display text-[13px] font-semibold text-ink transition-colors hover:bg-ink hover:text-paper disabled:cursor-wait disabled:opacity-60">
-              <span id="lead-submit-label">Записатися</span>
-              <svg id="lead-arrow" class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-              <svg id="lead-spinner" class="hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.25" stroke-width="3"></circle>
-                <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
-              </svg>
-            </button>
-
-            <p id="lead-form-error" class="hidden rounded-xl border border-signal bg-signal/10 px-4 py-3 text-sm font-medium text-ink" role="alert"></p>
-
-            <p class="flex items-start gap-2 text-xs leading-relaxed text-ink/55">
-              <svg class="mt-0.5 h-4 w-4 shrink-0 text-ink/45" aria-hidden="true"><use href="#i-lock"></use></svg>
-              <span>Натискаючи кнопку, ви погоджуєтесь на обробку даних для запису. Ми не надсилаємо спам і не передаємо номер третім особам.</span>
-            </p>
-          </form>
-
-          <!-- Успішна відправка -->
-          <div id="lead-success" class="mt-5 hidden" role="status" aria-live="polite">
-            <span class="grid h-12 w-12 place-items-center rounded-xl bg-signal text-ink" aria-hidden="true"><svg class="h-6 w-6"><use href="#i-check"></use></svg></span>
-            <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.025em] sm:text-2xl">Заявку прийнято</h3>
-            <p class="mt-3 text-[15px] leading-relaxed text-ink/70">
-              Дякуємо, <span id="lead-success-name" class="font-semibold text-ink"></span>! Ми зателефонуємо найближчим часом у робочі години (Пн–Сб, 09:00–19:00), щоб узгодити зручний час візиту.
-            </p>
-            <p id="lead-success-demo" class="mt-4 hidden rounded-xl border border-ink/15 p-3.5 text-xs leading-relaxed text-ink/60">
-              Демо-режим: заявку сформовано локально й нікуди не надіслано. Щоб підключити відправку, вкажіть LEAD_ENDPOINT у функції sendLead(data).
-            </p>
-            <button id="lead-reset" type="button" class="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-ink/20 px-5 font-display text-[12px] font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper">
-              Надіслати ще одну заявку
-              <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-            </button>
-          </div>
+        <!-- Успішна відправка -->
+        <div id="lead-success" class="mt-4 hidden" role="status" aria-live="polite">
+          <span class="grid h-11 w-11 place-items-center rounded-lg bg-accent text-ink" aria-hidden="true"><svg class="h-6 w-6"><use href="#i-check"></use></svg></span>
+          <h3 class="mt-4 text-lg font-extrabold tracking-[-0.025em] sm:text-xl">Заявку прийнято</h3>
+          <p class="mt-2.5 text-[14px] leading-relaxed text-ink/70">
+            Дякуємо, <span id="lead-success-name" class="font-semibold text-ink"></span>! Ми зателефонуємо найближчим часом у робочі години (Пн–Сб, 09:00–19:00), щоб узгодити зручний час візиту.
+          </p>
+          <p id="lead-success-demo" class="mt-3 hidden rounded-lg border border-ink/15 p-3 text-xs leading-relaxed text-ink/60">
+            Демо-режим: заявку сформовано локально й нікуди не надіслано. Щоб підключити відправку, вкажіть LEAD_ENDPOINT у функції sendLead(data).
+          </p>
+          <button id="lead-reset" type="button" class="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-ink/20 px-4 text-[13px] font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper">
+            Надіслати ще одну заявку
+            <svg class="h-4 w-4" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
         </div>
       </div>
     </div>
 
   </div>
 </section>
-
 <!-- ============================================================
-     10. FAQ: часті питання на нативних details/summary
+     09. FAQ: часті питання на нативних details/summary
 ============================================================ -->
-<section id="faq" class="bg-paper py-12 sm:py-20 lg:py-24">
-  <div class="mx-auto grid w-full max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-10">
+<section id="faq" class="border-t border-ink/10 bg-paper py-8 sm:py-11 lg:py-12">
+  <div class="mx-auto grid w-full max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
 
-    <div class="lg:col-span-4">
-      <p class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/55">
-        <span class="h-1.5 w-1.5 shrink-0 rounded-sm bg-signal" aria-hidden="true"></span>
-        06 · Часті питання
+    <div class="lg:col-span-4" data-reveal>
+      <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50">
+        <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent ring-1 ring-ink/15" aria-hidden="true"></span>
+        07 / FAQ
       </p>
-      <h2 class="mt-4 font-display text-[clamp(1.7rem,4.2vw,2.7rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">Часті питання</h2>
-      <p class="mt-4 max-w-sm text-base leading-relaxed text-ink/60">Не знайшли відповідь? Зателефонуйте — підкажемо безкоштовно в робочі години.</p>
-      <a href="tel:+380968107800" class="mt-6 inline-flex items-center gap-2.5 font-display text-[15px] font-semibold tabular-nums tracking-[-0.01em] text-ink transition-colors hover:text-ink/60">
-        <span class="grid h-9 w-9 place-items-center rounded-lg bg-ink text-signal" aria-hidden="true"><svg class="h-4 w-4"><use href="#i-phone"></use></svg></span>
+      <h2 class="mt-2 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">Часті питання</h2>
+      <p class="mt-2.5 max-w-sm text-[15px] leading-relaxed text-ink/60">Не знайшли відповідь? Зателефонуйте — підкажемо безкоштовно в робочі години.</p>
+      <a href="tel:+380968107800" class="mt-4 inline-flex items-center gap-2.5 text-[15px] font-bold tabular-nums tracking-[-0.01em] text-ink transition-colors hover:text-ink/60">
+        <span class="grid h-9 w-9 place-items-center rounded-lg bg-ink text-accent" aria-hidden="true"><svg class="h-4 w-4"><use href="#i-phone"></use></svg></span>
         +380&nbsp;96&nbsp;810&nbsp;78&nbsp;00
       </a>
     </div>
 
-    <div class="lg:col-span-8">
+    <div class="lg:col-span-8" data-reveal>
       <div class="border-t border-ink/15">
 
         <details class="group border-b border-ink/15" open>
-          <summary class="flex cursor-pointer items-center justify-between gap-4 py-4 text-left font-display text-[15px] font-medium leading-snug tracking-[-0.015em] text-ink sm:py-5 sm:text-base">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 py-3 text-left text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink sm:py-3.5">
             Скільки триває діагностика?
-            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-ink/15 text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-signal" aria-hidden="true"><svg class="faq-icon h-4 w-4 transition-transform duration-200"><use href="#i-plus"></use></svg></span>
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-ink/15 text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-accent" aria-hidden="true"><svg class="faq-icon h-3.5 w-3.5 transition-transform duration-200"><use href="#i-plus"></use></svg></span>
           </summary>
-          <p class="max-w-2xl pb-4 pr-8 text-sm leading-relaxed text-ink/65 sm:pb-5 sm:text-[15px]">Зазвичай від 30 до 60 хвилин, залежно від симптомів та марки авто.</p>
+          <p class="max-w-2xl pb-3 pr-8 text-[14px] leading-relaxed text-ink/65 sm:pb-4">Зазвичай від 30 до 60 хвилин, залежно від симптомів та марки авто.</p>
         </details>
 
         <details class="group border-b border-ink/15">
-          <summary class="flex cursor-pointer items-center justify-between gap-4 py-4 text-left font-display text-[15px] font-medium leading-snug tracking-[-0.015em] text-ink sm:py-5 sm:text-base">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 py-3 text-left text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink sm:py-3.5">
             Чи можна привезти свої запчастини?
-            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-ink/15 text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-signal" aria-hidden="true"><svg class="faq-icon h-4 w-4 transition-transform duration-200"><use href="#i-plus"></use></svg></span>
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-ink/15 text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-accent" aria-hidden="true"><svg class="faq-icon h-3.5 w-3.5 transition-transform duration-200"><use href="#i-plus"></use></svg></span>
           </summary>
-          <p class="max-w-2xl pb-4 pr-8 text-sm leading-relaxed text-ink/65 sm:pb-5 sm:text-[15px]">Так, але гарантію ми даємо лише на роботу. На запчастини, придбані у нас, гарантія діє повністю.</p>
+          <p class="max-w-2xl pb-3 pr-8 text-[14px] leading-relaxed text-ink/65 sm:pb-4">Так, але гарантію ми даємо лише на роботу. На запчастини, придбані у нас, гарантія діє повністю.</p>
         </details>
 
         <details class="group border-b border-ink/15">
-          <summary class="flex cursor-pointer items-center justify-between gap-4 py-4 text-left font-display text-[15px] font-medium leading-snug tracking-[-0.015em] text-ink sm:py-5 sm:text-base">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 py-3 text-left text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink sm:py-3.5">
             Чи є підмінне авто?
-            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-ink/15 text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-signal" aria-hidden="true"><svg class="faq-icon h-4 w-4 transition-transform duration-200"><use href="#i-plus"></use></svg></span>
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-ink/15 text-ink transition-colors group-open:border-ink group-open:bg-ink group-open:text-accent" aria-hidden="true"><svg class="faq-icon h-3.5 w-3.5 transition-transform duration-200"><use href="#i-plus"></use></svg></span>
           </summary>
-          <p class="max-w-2xl pb-4 pr-8 text-sm leading-relaxed text-ink/65 sm:pb-5 sm:text-[15px]">Ні, але ми можемо викликати для вас таксі за рахунок сервісу при ремонті від двох годин.</p>
+          <p class="max-w-2xl pb-3 pr-8 text-[14px] leading-relaxed text-ink/65 sm:pb-4">Ні, але ми можемо викликати для вас таксі за рахунок сервісу при ремонті від двох годин.</p>
         </details>
 
       </div>
@@ -730,72 +842,71 @@
 </main>
 
 <!-- ============================================================
-     11. FOOTER: логотип, контакти, навігація, копірайт
+     10. FOOTER: логотип, контакти, навігація, копірайт
 ============================================================ -->
-<footer class="bg-ink text-paper/60">
-  <div class="mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 sm:py-12 lg:px-10">
+<footer class="border-t border-paper/10 bg-ink text-paper/60">
+  <div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
 
-    <div class="grid gap-6 sm:gap-8 md:grid-cols-12">
+    <div class="grid gap-6 md:grid-cols-12">
       <div class="md:col-span-5">
-        <a href="#top" class="inline-flex items-center gap-3" aria-label="Автомайстерня MBS — на початок сторінки">
-          <span class="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-paper font-display text-[13px] font-bold text-ink" aria-hidden="true">
+        <a href="#top" class="inline-flex items-center gap-2.5" aria-label="Автомайстерня MBS — на початок сторінки">
+          <span class="relative grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-paper text-[13px] font-extrabold text-ink" aria-hidden="true">
             M
-            <span class="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-sm bg-signal"></span>
+            <span class="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-[2px] bg-accent"></span>
           </span>
           <span class="flex flex-col leading-none">
-            <span class="font-display text-[15px] font-bold tracking-[-0.03em] text-paper">MBS</span>
-            <span class="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-paper/45">Автомайстерня · Львів</span>
+            <span class="text-[15px] font-extrabold tracking-[-0.02em] text-paper">MBS</span>
+            <span class="mt-1 font-mono text-[8.5px] font-medium uppercase tracking-[0.14em] text-paper/45">Автомайстерня · Львів</span>
           </span>
         </a>
-        <p class="mt-4 hidden max-w-sm text-sm leading-relaxed sm:block">Автосервіс повного циклу: діагностика, ремонт двигуна, гальм і ходової. Чесний кошторис і гарантія 6 місяців.</p>
+        <p class="mt-3.5 hidden max-w-sm text-sm leading-relaxed sm:block">Автосервіс повного циклу: діагностика, ремонт двигуна, гальм і ходової. Чесний кошторис і гарантія 6 місяців.</p>
       </div>
 
       <nav class="hidden md:col-span-3 md:block" aria-label="Навігація у футері">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/40">Розділи</p>
-        <ul class="mt-4 grid grid-cols-1 gap-y-2 text-sm">
-          <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-signal" href="#poslugy">Послуги</a></li>
-          <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-signal" href="#tsiny">Ціни</a></li>
-          <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-signal" href="#yak">Як працюємо</a></li>
-          <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-signal" href="#vidhuky">Відгуки</a></li>
-          <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-signal" href="#faq">Часті питання</a></li>
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/40">Розділи</p>
+        <ul class="mt-3 grid grid-cols-1 gap-y-1.5 text-sm">
+          <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-accent" href="#poslugy">Послуги</a></li>
+          <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-accent" href="#tsiny">Ціни</a></li>
+          <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-accent" href="#yak">Процес</a></li>
+          <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-accent" href="#vidhuky">Відгуки</a></li>
+          <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-accent" href="#faq">Часті питання</a></li>
         </ul>
       </nav>
 
       <div class="md:col-span-4">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/40">Контакти</p>
-        <ul class="mt-4 space-y-2.5 text-sm">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/40">Контакти</p>
+        <ul class="mt-3 space-y-2 text-sm">
           <li>
-            <a class="inline-flex items-center gap-2.5 whitespace-nowrap font-display text-[15px] font-medium tabular-nums text-paper transition-colors hover:text-signal" href="tel:+380968107800">
-              <svg class="h-4 w-4 shrink-0 text-signal" aria-hidden="true"><use href="#i-phone"></use></svg>
+            <a class="inline-flex items-center gap-2.5 whitespace-nowrap text-[15px] font-bold tabular-nums text-paper transition-colors hover:text-accent" href="tel:+380968107800">
+              <svg class="h-4 w-4 shrink-0 text-accent" aria-hidden="true"><use href="#i-phone"></use></svg>
               +380&nbsp;96&nbsp;810&nbsp;78&nbsp;00
             </a>
           </li>
           <li class="flex items-start gap-2.5">
-            <svg class="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden="true"><use href="#i-pin"></use></svg>
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true"><use href="#i-pin"></use></svg>
             <span>Львів, вул. Богданівська, 11а</span>
           </li>
           <li class="flex items-start gap-2.5">
-            <svg class="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden="true"><use href="#i-clock"></use></svg>
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true"><use href="#i-clock"></use></svg>
             <span>Пн–Сб 09:00–19:00 · Нд — вихідний</span>
           </li>
         </ul>
       </div>
     </div>
 
-    <div class="mt-8 flex flex-col gap-2 border-t border-paper/10 pt-6 text-xs text-paper/40 sm:flex-row sm:items-center sm:justify-between">
-      <p>© Автомайстерня MBS, демо-сайт</p>
-      <a href="#top" class="inline-flex items-center gap-2 self-start font-display text-[11px] font-medium text-paper/70 transition-colors hover:text-signal sm:self-auto">
+    <div class="mt-6 flex flex-col gap-2 border-t border-paper/10 pt-4 text-xs text-paper/40 sm:flex-row sm:items-center sm:justify-between">
+      <p>© Автомайстерня MBS, демо-лендінг · Фото — слоти-заглушки</p>
+      <a href="#top" class="inline-flex items-center gap-2 self-start text-[13px] font-semibold text-paper/70 transition-colors hover:text-accent sm:self-auto">
         Нагору
         <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
       </a>
     </div>
-    <p class="mt-2 text-xs leading-relaxed text-paper/30">Фото: Unsplash / Wikimedia Commons (вільні ліцензії). Демонстраційний макет для портфоліо.</p>
 
   </div>
 </footer>
 
 <!-- ============================================================
-     12. SCRIPTS: sendLead(data), мобільне меню, форма заявки
+     11. SCRIPTS: sendLead(data), плавність прокрутки, меню, форма
 ============================================================ -->
 <script>
   /* ============================================================
@@ -873,10 +984,68 @@
       if (event.matches) setMenu(false);
     });
 
+    /* ---------- Смужка прогресу прокрутки ---------- */
+    const progress = document.getElementById('scroll-progress');
+    function updateProgress() {
+      if (!progress) return;
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const y = window.scrollY || doc.scrollTop || 0;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+    let progressTick = false;
+    window.addEventListener('scroll', () => {
+      if (progressTick) return;
+      progressTick = true;
+      requestAnimationFrame(() => {
+        updateProgress();
+        progressTick = false;
+      });
+    }, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
+
+    /* ---------- Плавна поява блоків під час прокрутки ---------- */
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window) || reduceMotion) {
+      revealEls.forEach((el) => el.classList.add('is-in'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+      revealEls.forEach((el) => revealObserver.observe(el));
+    }
+
+    /* ---------- Підсвітка активного пункту меню ---------- */
+    const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
+    const navSections = navLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+    if (navSections.length && 'IntersectionObserver' in window) {
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = '#' + entry.target.id;
+          navLinks.forEach((link) => {
+            const active = link.getAttribute('href') === id;
+            link.classList.toggle('is-active', active);
+            if (active) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+          });
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      navSections.forEach((section) => navObserver.observe(section));
+    }
+
     /* ---------- Форма заявки ---------- */
     const form = document.getElementById('lead-form-el');
     if (!form) return;
-
     const fields = {
       name: { input: document.getElementById('name'), error: document.getElementById('name-error') },
       phone: { input: document.getElementById('phone'), error: document.getElementById('phone-error') },
@@ -923,7 +1092,7 @@
       field.error.textContent = message;
       field.error.classList.remove('hidden');
       field.input.setAttribute('aria-invalid', 'true');
-      field.input.classList.add('border-signal');
+      field.input.classList.add('border-ink');
       field.input.classList.remove('border-ink/20');
     }
 
@@ -933,7 +1102,7 @@
       field.error.textContent = '';
       field.error.classList.add('hidden');
       field.input.removeAttribute('aria-invalid');
-      field.input.classList.remove('border-signal');
+      field.input.classList.remove('border-ink');
       field.input.classList.add('border-ink/20');
     }
 
