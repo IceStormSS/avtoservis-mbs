@@ -2,10 +2,12 @@
 <!--
   Автомайстерня MBS — компактний практичний лендінг автосервісу у Львові.
   Tailwind CSS через CDN, Google Fonts (Onest + JetBrains Mono), усі іконки — inline SVG.
-  Секції: header, hero + цифри, послуги, ціни, процес, чому MBS + фото-слот, відгуки,
-  запис + фото-слот, FAQ, footer.
-  Замість справжніх фото — слоти .ph (Фото 01: img/auto-hero.jpg, Фото 02: img/auto-tools.jpg,
-  Фото 03: img/auto-map.jpg). Щоб поставити фото, замініть блок .ph на <img> із тими самими
+  Секції: header, hero + цифри, послуги, ціни, процес, чому MBS + фото-слот, фото робіт
+  (горизонтальна галерея), відгуки, запис + фото-слот, FAQ, footer.
+  Галерея «Фото робіт» використовує 6 справжніх фото: img/work-01.jpg … img/work-06.jpg
+  (Unsplash / Pexels, вільні ліцензії). Решта місць під фото — слоти .ph
+  (Фото 01: img/auto-hero.jpg, Фото 02: img/auto-tools.jpg, Фото 03: img/auto-map.jpg).
+  Щоб поставити своє фото, замініть файл у img/ або блок .ph на <img> із тими самими
   класами розмірів (наприклад, aspect-[4/3] w-full rounded-2xl object-cover).
   Заявки: чиста функція sendLead(data) у кінці файла; токенів і секретів у фронтенді немає.
 -->
@@ -46,6 +48,12 @@
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 
+  /* Галерея робіт: стрічка зі свайпом, перетягуванням мишею та стрілками */
+  .gallery-track { scroll-padding-left: 1rem; -webkit-overflow-scrolling: touch; cursor: grab; }
+  .gallery-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; -webkit-user-select: none; }
+  .gallery-track.is-dragging * { pointer-events: none; }
+  @media (min-width: 640px) { .gallery-track { scroll-padding-left: 0; } }
+
   /* Слоти під фото: поки що заглушки, замініть .ph на <img> */
   .ph { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; overflow: hidden; padding: 16px; text-align: center; border-radius: 16px; border: 1px solid rgba(18, 24, 26, 0.14); background-color: #E9E9E2; background-image: linear-gradient(rgba(18, 24, 26, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(18, 24, 26, 0.05) 1px, transparent 1px); background-size: 22px 22px; }
   .ph::after { content: ''; position: absolute; inset: 10px; border: 1px dashed rgba(18, 24, 26, 0.16); border-radius: 10px; pointer-events: none; }
@@ -84,6 +92,7 @@
 ============================================================ -->
 <svg class="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true" focusable="false">
   <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -130,6 +139,7 @@
       <a href="#poslugy" class="nav-link text-sm font-medium text-ink/65 transition-colors hover:text-ink" data-nav>Послуги</a>
       <a href="#tsiny" class="nav-link text-sm font-medium text-ink/65 transition-colors hover:text-ink" data-nav>Ціни</a>
       <a href="#yak" class="nav-link text-sm font-medium text-ink/65 transition-colors hover:text-ink" data-nav>Процес</a>
+      <a href="#foto" class="nav-link text-sm font-medium text-ink/65 transition-colors hover:text-ink" data-nav>Фото</a>
       <a href="#vidhuky" class="nav-link text-sm font-medium text-ink/65 transition-colors hover:text-ink" data-nav>Відгуки</a>
       <a href="#faq" class="nav-link text-sm font-medium text-ink/65 transition-colors hover:text-ink" data-nav>FAQ</a>
     </nav>
@@ -155,6 +165,7 @@
       <a href="#poslugy" class="flex items-center justify-between py-3 text-[15px] font-semibold text-ink">Послуги <svg class="h-4 w-4 text-ink/40" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
       <a href="#tsiny" class="flex items-center justify-between py-3 text-[15px] font-semibold text-ink">Ціни <svg class="h-4 w-4 text-ink/40" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
       <a href="#yak" class="flex items-center justify-between py-3 text-[15px] font-semibold text-ink">Процес <svg class="h-4 w-4 text-ink/40" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a href="#foto" class="flex items-center justify-between py-3 text-[15px] font-semibold text-ink">Фото робіт <svg class="h-4 w-4 text-ink/40" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
       <a href="#vidhuky" class="flex items-center justify-between py-3 text-[15px] font-semibold text-ink">Відгуки <svg class="h-4 w-4 text-ink/40" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
       <a href="#faq" class="flex items-center justify-between py-3 text-[15px] font-semibold text-ink">Часті питання <svg class="h-4 w-4 text-ink/40" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
     </nav>
@@ -579,7 +590,115 @@
 </section>
 
 <!-- ============================================================
-     07. ВІДГУКИ: три цитати, на мобільному — свайп-стрічка
+     07. ФОТО РОБІТ: горизонтальна галерея з 6 фото (свайп, стрілки, перетягування)
+============================================================ -->
+<section id="foto" class="border-t border-ink/10 bg-paper py-8 sm:py-11 lg:py-12">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+
+    <div class="mb-4 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+      <div>
+        <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent ring-1 ring-ink/15" aria-hidden="true"></span>
+          05 / Фото робіт
+        </p>
+        <h2 class="mt-2 text-[clamp(2.1rem,5.4vw,3.4rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] text-ink">Фото</h2>
+        <p class="mt-2.5 max-w-xl text-[15px] leading-relaxed text-ink/60">Реальні роботи з цеху: діагностика, двигун, гальма, ходова та шиномонтаж. Гортайте вбік.</p>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 sm:justify-end">
+        <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50 sm:mr-2">6 фото</span>
+        <div class="flex gap-2">
+          <button type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink/15 bg-paper text-ink transition-colors hover:border-ink hover:bg-ink hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-default disabled:opacity-35 disabled:hover:border-ink/15 disabled:hover:bg-paper disabled:hover:text-ink" data-gallery-prev aria-controls="work-gallery-track" aria-label="Попереднє фото" disabled>
+            <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+          </button>
+          <button type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-ink bg-ink text-accent transition-colors hover:border-accent hover:bg-accent hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-default disabled:opacity-35 disabled:hover:border-ink disabled:hover:bg-ink disabled:hover:text-accent" data-gallery-next aria-controls="work-gallery-track" aria-label="Наступне фото">
+            <svg class="h-5 w-5" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section aria-roledescription="карусель" aria-label="Приклади робіт">
+      <ul id="work-gallery-track" class="no-scrollbar gallery-track -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper sm:mx-0 sm:gap-4 sm:px-0" tabindex="0" aria-label="Стрічка фото робіт — гортайте вбік" data-gallery-track data-reveal>
+
+        <li class="group relative w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl border border-ink/10 bg-ink sm:w-[47%] lg:w-[calc((100%-2rem)/3)]">
+          <figure class="relative">
+            <img src="img/work-01.jpg" alt="Механік заливає свіжу моторну оливу в двигун автомобіля" width="1200" height="800" loading="lazy" decoding="async" draggable="false" class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent" aria-hidden="true"></div>
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">01 · Регламентне ТО</span>
+              <span class="mt-1 block text-[15px] font-bold leading-snug tracking-[-0.01em] text-paper sm:text-base">Заміна моторної оливи та фільтрів</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="group relative w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl border border-ink/10 bg-ink sm:w-[47%] lg:w-[calc((100%-2rem)/3)]">
+          <figure class="relative">
+            <img src="img/work-02.jpg" alt="Заміна ременя ГРМ і роликів на двигуні автомобіля" width="1200" height="800" loading="lazy" decoding="async" draggable="false" class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent" aria-hidden="true"></div>
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">02 · Двигун</span>
+              <span class="mt-1 block text-[15px] font-bold leading-snug tracking-[-0.01em] text-paper sm:text-base">Ремонт двигуна та заміна ременя ГРМ</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="group relative w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl border border-ink/10 bg-ink sm:w-[47%] lg:w-[calc((100%-2rem)/3)]">
+          <figure class="relative">
+            <img src="img/work-03.jpg" alt="Майстер оглядає підкапотний простір автомобіля під час діагностики" width="1200" height="800" loading="lazy" decoding="async" draggable="false" class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent" aria-hidden="true"></div>
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">03 · Діагностика</span>
+              <span class="mt-1 block text-[15px] font-bold leading-snug tracking-[-0.01em] text-paper sm:text-base">Діагностика та ремонт під капотом</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="group relative w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl border border-ink/10 bg-ink sm:w-[47%] lg:w-[calc((100%-2rem)/3)]">
+          <figure class="relative">
+            <img src="img/work-04.jpg" alt="Майстер перевіряє гальмівний механізм і колесо автомобіля" width="1200" height="800" loading="lazy" decoding="async" draggable="false" class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent" aria-hidden="true"></div>
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">04 · Гальма</span>
+              <span class="mt-1 block text-[15px] font-bold leading-snug tracking-[-0.01em] text-paper sm:text-base">Обслуговування гальмівної системи</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="group relative w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl border border-ink/10 bg-ink sm:w-[47%] lg:w-[calc((100%-2rem)/3)]">
+          <figure class="relative">
+            <img src="img/work-05.jpg" alt="Механік працює з колесом автомобіля, піднятого на підйомнику" width="1200" height="800" loading="lazy" decoding="async" draggable="false" class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent" aria-hidden="true"></div>
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">05 · Ходова</span>
+              <span class="mt-1 block text-[15px] font-bold leading-snug tracking-[-0.01em] text-paper sm:text-base">Ремонт ходової на підйомнику</span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="group relative w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl border border-ink/10 bg-ink sm:w-[47%] lg:w-[calc((100%-2rem)/3)]">
+          <figure class="relative">
+            <img src="img/work-06.jpg" alt="Майстер знімає колесо електроінструментом на шиномонтажі" width="1200" height="800" loading="lazy" decoding="async" draggable="false" class="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/40 to-transparent" aria-hidden="true"></div>
+            <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">06 · Шиномонтаж</span>
+              <span class="mt-1 block text-[15px] font-bold leading-snug tracking-[-0.01em] text-paper sm:text-base">Заміна та балансування коліс</span>
+            </figcaption>
+          </figure>
+        </li>
+
+      </ul>
+    </section>
+
+    <div class="mt-4 h-1 overflow-hidden rounded-full bg-ink/10" aria-hidden="true">
+      <div class="h-full w-0 rounded-full bg-accent" data-gallery-progress></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     08. ВІДГУКИ: три цитати, на мобільному — свайп-стрічка
 ============================================================ -->
 <section id="vidhuky" class="border-t border-ink/10 bg-paper py-8 sm:py-11 lg:py-12">
   <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -588,7 +707,7 @@
       <div>
         <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50">
           <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent ring-1 ring-ink/15" aria-hidden="true"></span>
-          05 / Відгуки
+          06 / Відгуки
         </p>
         <h2 class="mt-2 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">Відгуки клієнтів</h2>
         <p class="mt-2 max-w-xl text-[15px] leading-relaxed text-ink/60">Середня оцінка 4,9 з 5 на основі 214 відгуків.</p>
@@ -670,7 +789,7 @@
   </div>
 </section>
 <!-- ============================================================
-     08. ЗАПИС: контакти, слот під мапу/вхід і форма заявки
+     09. ЗАПИС: контакти, слот під мапу/вхід і форма заявки
 ============================================================ -->
 <section id="zapys" class="border-t border-paper/10 bg-ink py-8 text-paper sm:py-11 lg:py-12">
   <div class="mx-auto grid w-full max-w-6xl gap-7 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-10 lg:px-8">
@@ -678,7 +797,7 @@
     <div class="lg:col-span-5" data-reveal>
       <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/50">
         <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent" aria-hidden="true"></span>
-        06 / Запис
+        07 / Запис
       </p>
       <h2 class="mt-2 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-paper">Записатися на сервіс</h2>
       <p class="mt-2.5 max-w-md text-[15px] leading-relaxed text-paper/65">Залиште номер, і ми зателефонуємо, щоб узгодити зручний час. Дзвінок безкоштовний.</p>
@@ -788,7 +907,7 @@
   </div>
 </section>
 <!-- ============================================================
-     09. FAQ: часті питання на нативних details/summary
+     10. FAQ: часті питання на нативних details/summary
 ============================================================ -->
 <section id="faq" class="border-t border-ink/10 bg-paper py-8 sm:py-11 lg:py-12">
   <div class="mx-auto grid w-full max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
@@ -796,7 +915,7 @@
     <div class="lg:col-span-4" data-reveal>
       <p class="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50">
         <span class="h-1.5 w-1.5 shrink-0 rounded-[2px] bg-accent ring-1 ring-ink/15" aria-hidden="true"></span>
-        07 / FAQ
+        08 / FAQ
       </p>
       <h2 class="mt-2 text-[clamp(1.5rem,3.4vw,2.2rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">Часті питання</h2>
       <p class="mt-2.5 max-w-sm text-[15px] leading-relaxed text-ink/60">Не знайшли відповідь? Зателефонуйте — підкажемо безкоштовно в робочі години.</p>
@@ -842,7 +961,7 @@
 </main>
 
 <!-- ============================================================
-     10. FOOTER: логотип, контакти, навігація, копірайт
+     11. FOOTER: логотип, контакти, навігація, копірайт
 ============================================================ -->
 <footer class="border-t border-paper/10 bg-ink text-paper/60">
   <div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
@@ -868,6 +987,7 @@
           <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-accent" href="#poslugy">Послуги</a></li>
           <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-accent" href="#tsiny">Ціни</a></li>
           <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-accent" href="#yak">Процес</a></li>
+          <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-accent" href="#foto">Фото робіт</a></li>
           <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-accent" href="#vidhuky">Відгуки</a></li>
           <li><a class="inline-block py-0.5 text-paper/70 transition-colors hover:text-accent" href="#faq">Часті питання</a></li>
         </ul>
@@ -895,7 +1015,7 @@
     </div>
 
     <div class="mt-6 flex flex-col gap-2 border-t border-paper/10 pt-4 text-xs text-paper/40 sm:flex-row sm:items-center sm:justify-between">
-      <p>© Автомайстерня MBS, демо-лендінг · Фото — слоти-заглушки</p>
+      <p>© Автомайстерня MBS, демо-лендінг · Фото в галереї: Unsplash / Pexels</p>
       <a href="#top" class="inline-flex items-center gap-2 self-start text-[13px] font-semibold text-paper/70 transition-colors hover:text-accent sm:self-auto">
         Нагору
         <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
@@ -906,7 +1026,7 @@
 </footer>
 
 <!-- ============================================================
-     11. SCRIPTS: sendLead(data), плавність прокрутки, меню, форма
+     12. SCRIPTS: sendLead(data), плавність прокрутки, меню, форма
 ============================================================ -->
 <script>
   /* ============================================================
@@ -1041,6 +1161,110 @@
         });
       }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
       navSections.forEach((section) => navObserver.observe(section));
+    }
+
+    /* ---------- Галерея робіт: стрілки, свайп, перетягування мишею ---------- */
+    const gallery = document.querySelector('[data-gallery-track]');
+    if (gallery) {
+      const slides = Array.from(gallery.children);
+      const prevBtn = document.querySelector('[data-gallery-prev]');
+      const nextBtn = document.querySelector('[data-gallery-next]');
+      const progressBar = document.querySelector('[data-gallery-progress]');
+      const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
+      let drag = null;
+
+      function slideStep() {
+        return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : gallery.clientWidth;
+      }
+
+      function updateGallery() {
+        const max = gallery.scrollWidth - gallery.clientWidth;
+        const visible = gallery.scrollWidth > 0 ? (gallery.clientWidth / gallery.scrollWidth) * 100 : 100;
+        const thumb = Math.min(100, Math.max(14, visible));
+        const passed = max > 0 ? Math.min(1, Math.max(0, gallery.scrollLeft / max)) : 0;
+        if (progressBar) {
+          progressBar.style.width = thumb.toFixed(2) + '%';
+          progressBar.style.marginLeft = (passed * (100 - thumb)).toFixed(2) + '%';
+        }
+        if (prevBtn) prevBtn.disabled = gallery.scrollLeft <= 2;
+        if (nextBtn) nextBtn.disabled = max <= 2 || gallery.scrollLeft >= max - 2;
+      }
+
+      function scrollByCard(direction) {
+        gallery.scrollBy({ left: direction * slideStep(), behavior: scrollBehavior });
+      }
+
+      let galleryTick = false;
+      gallery.addEventListener('scroll', () => {
+        if (galleryTick) return;
+        galleryTick = true;
+        requestAnimationFrame(() => {
+          updateGallery();
+          galleryTick = false;
+        });
+      }, { passive: true });
+      window.addEventListener('resize', updateGallery, { passive: true });
+
+      prevBtn?.addEventListener('click', () => scrollByCard(-1));
+      nextBtn?.addEventListener('click', () => scrollByCard(1));
+
+      gallery.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          scrollByCard(1);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          scrollByCard(-1);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          gallery.scrollTo({ left: 0, behavior: scrollBehavior });
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          gallery.scrollTo({ left: gallery.scrollWidth, behavior: scrollBehavior });
+        }
+      });
+
+      /* Перетягування мишею; на тачскрінах працює нативний свайп */
+      gallery.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        drag = { id: event.pointerId, x: event.clientX, left: gallery.scrollLeft, moved: false };
+      });
+      gallery.addEventListener('pointermove', (event) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const dx = event.clientX - drag.x;
+        if (!drag.moved) {
+          if (Math.abs(dx) < 6) return;
+          drag.moved = true;
+          gallery.classList.add('is-dragging');
+          if (gallery.setPointerCapture) gallery.setPointerCapture(drag.id);
+        }
+        gallery.scrollLeft = drag.left - dx;
+      });
+      function endDrag(event) {
+        if (!drag || (event && event.pointerId !== drag.id)) return;
+        const moved = drag.moved;
+        const id = drag.id;
+        drag = null;
+        if (!moved) return;
+        gallery.classList.remove('is-dragging');
+        if (gallery.releasePointerCapture && gallery.hasPointerCapture && gallery.hasPointerCapture(id)) {
+          gallery.releasePointerCapture(id);
+        }
+        const step = slideStep();
+        if (step > 0) {
+          const max = gallery.scrollWidth - gallery.clientWidth;
+          const nearest = Math.min(slides.length - 1, Math.max(0, Math.round(gallery.scrollLeft / step)));
+          gallery.scrollTo({ left: Math.min(nearest * step, max), behavior: scrollBehavior });
+        }
+      }
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+      gallery.addEventListener('lostpointercapture', () => {
+        gallery.classList.remove('is-dragging');
+        drag = null;
+      });
+
+      updateGallery();
     }
 
     /* ---------- Форма заявки ---------- */
